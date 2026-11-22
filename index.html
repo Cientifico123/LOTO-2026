@@ -2,949 +2,2206 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vision Lote 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loop Avante · Construye tu solución digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#08172b;--bg2:#0e2544;--bg3:#132f55;--gold:#d4af37;--gold2:#ffd700;--line:#1e3a5f;--red:#e74c3c;--green:#2ecc71;}
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{background:var(--bg);color:var(--gold);font-family:'Segoe UI',Roboto,Arial,sans-serif;min-height:100vh;}
-  header{text-align:center;padding:22px 12px 16px;background:linear-gradient(180deg,#08172b 0%,#0e2544 100%);border-bottom:2px solid var(--gold);}
-  header h1{font-size:32px;letter-spacing:5px;color:var(--gold2);text-shadow:0 0 12px rgba(255,215,0,.4);font-weight:700;}
-  header .fecha{margin-top:8px;font-size:15px;color:var(--gold);opacity:.9;letter-spacing:1px;}
-  header .reloj{margin-top:6px;font-size:22px;color:var(--gold2);letter-spacing:3px;font-weight:700;font-variant-numeric:tabular-nums;}
-  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:14px 10px;background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;}
-  nav button{background:transparent;color:var(--gold);border:1px solid var(--line);padding:9px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.5px;transition:all .2s;}
-  nav button:hover{border-color:var(--gold);background:rgba(212,175,55,.08);}
-  nav button.active{background:var(--gold);color:var(--bg);border-color:var(--gold2);box-shadow:0 0 12px rgba(212,175,55,.4);}
-  main{padding:20px 16px;max-width:1200px;margin:0 auto;}
-  section{display:none;}
-  section.active{display:block;animation:fade .3s;}
-  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
-  h2{color:var(--gold2);font-size:20px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:1px;}
-  h3{color:var(--gold2);font-size:15px;margin:0 0 10px;letter-spacing:1px;}
-  .card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;}
-  .top3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;}
-  .top3 .num{background:var(--bg);border:2px solid var(--gold);border-radius:10px;padding:14px 8px;text-align:center;font-size:36px;font-weight:800;color:var(--gold2);letter-spacing:4px;text-shadow:0 0 10px rgba(255,215,0,.35);}
-  .top3 .num .puesto{display:block;font-size:11px;color:var(--gold);opacity:.75;letter-spacing:2px;margin-bottom:4px;font-weight:600;}
-  .lot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;}
-  .lot-box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;}
-  .lot-box h4{color:var(--gold2);font-size:13px;letter-spacing:2px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px dashed var(--line);}
-  .lot-top2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .lot-top2 .n{background:var(--bg2);border:1px solid var(--gold);border-radius:8px;text-align:center;padding:10px 4px;font-size:26px;font-weight:700;color:var(--gold2);letter-spacing:3px;}
-  .lot-top2 .n small{display:block;font-size:10px;color:var(--gold);opacity:.7;letter-spacing:1px;margin-bottom:3px;font-weight:500;}
-  table{width:100%;border-collapse:collapse;font-size:12px;}
-  th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center;}
-  th{color:var(--gold2);background:var(--bg);font-size:11px;letter-spacing:1px;position:sticky;top:0;}
-  tr:hover td{background:rgba(212,175,55,.05);}
-  .hist-wrap{max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg2);}
-  input,select{background:var(--bg);color:var(--gold);border:1px solid var(--line);padding:9px 10px;border-radius:7px;font-size:13px;width:100%;font-family:inherit;}
-  input:focus,select:focus{outline:none;border-color:var(--gold);}
-  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px;}
-  label{display:block;font-size:11px;color:var(--gold);opacity:.75;margin-bottom:4px;letter-spacing:.5px;}
-  .btn{background:var(--gold);color:var(--bg);border:none;padding:11px 22px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;letter-spacing:1px;transition:all .2s;}
-  .btn:hover{background:var(--gold2);transform:translateY(-1px);}
-  .btn-sec{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:9px 16px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.5px;}
-  .btn-sec:hover{background:rgba(212,175,55,.1);}
-  .btn-del{background:transparent;color:var(--red);border:1px solid var(--red);padding:3px 8px;border-radius:5px;cursor:pointer;font-size:10px;font-weight:700;}
-  .btn-del:hover{background:var(--red);color:#fff;}
-  .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:end;}
-  .filtros > div{flex:0 0 auto;min-width:150px;}
-  .msg{padding:10px 14px;border-radius:7px;margin-top:10px;font-size:13px;font-weight:600;}
-  .msg.ok{background:rgba(46,204,113,.15);color:var(--green);border:1px solid var(--green);}
-  .msg.err{background:rgba(231,76,60,.15);color:var(--red);border:1px solid var(--red);}
-  .nota{font-size:12px;opacity:.7;margin-top:8px;line-height:1.5;}
-  .metodo-desc{background:var(--bg2);border-left:3px solid var(--gold);padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:12px;line-height:1.5;opacity:.9;}
+:root{
+  --ink:#0B0A1F; --surface:#151336; --surface-2:#1E1B4B; --border:#2D2A6B;
+  --text:#F5F7FA; --muted:#A5A3C7;
+  --emerald:#00D9A3; --purple:#7C6BF5; --gold:#F5B942;
+  --purple-deep:#5B21B6; --purple-light:#A78BFA;
+  --font-display:'Sora',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-accent:'Instrument Serif',Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+header.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 32px;background:rgba(11,10,31,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.brand-mini{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-weight:700;letter-spacing:.18em;font-size:14px}
+.header-right{display:flex;align-items:center;gap:20px}
+.brazil-flag{width:48px;height:32px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;transition:.3s}
+.brazil-flag:hover{transform:scale(1.05)}
+.lang-toggle{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:4px;gap:4px}
+.lang-toggle button{background:transparent;border:none;color:var(--muted);padding:8px 16px;border-radius:100px;font-family:var(--font-body);font-weight:600;font-size:13px;cursor:pointer;letter-spacing:.05em;transition:.2s}
+.lang-toggle button.active{background:var(--emerald);color:var(--ink)}
+.lang-toggle button:hover:not(.active){color:var(--text)}
+
+.hero{padding:100px 0 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:120%;height:200%;background:radial-gradient(ellipse at center,rgba(124,107,245,.3) 0%,transparent 60%);pointer-events:none;z-index:0}
+.hero-content{position:relative;z-index:1}
+.logo-mark{width:120px;height:120px;margin:0 auto 32px}
+.hero h1{font-family:var(--font-display);font-size:clamp(56px,9vw,120px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:16px;background:linear-gradient(135deg,#fff 0%,var(--purple-light) 50%,var(--emerald) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .tagline{font-family:var(--font-accent);font-style:italic;font-size:26px;color:var(--muted);margin-bottom:20px}
+.hero .motto{font-size:17px;color:var(--text);max-width:680px;margin:0 auto 40px;line-height:1.7;padding:16px 24px;background:rgba(124,107,245,.08);border-left:3px solid var(--purple);border-radius:8px;text-align:left}
+.hero .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+section{padding:80px 0;border-bottom:1px solid var(--border)}
+section:last-of-type{border-bottom:none}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--emerald);font-weight:700;margin-bottom:16px;padding:6px 14px;background:rgba(0,217,163,.08);border:1px solid rgba(0,217,163,.25);border-radius:100px}
+h2{font-family:var(--font-display);font-size:clamp(28px,4.5vw,48px);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin-bottom:12px}
+p.lead{color:var(--muted);font-size:17px;max-width:680px;margin-top:8px;line-height:1.7}
+
+/* VISTA GENERAL */
+.services-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:40px}
+.svc-overview-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;cursor:pointer;transition:.3s;position:relative;overflow:hidden;text-align:center}
+.svc-overview-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;opacity:0;transition:.3s}
+.svc-overview-card.tech::before{background:var(--emerald)}
+.svc-overview-card.marketing::before{background:var(--purple)}
+.svc-overview-card.sales::before{background:var(--gold)}
+.svc-overview-card:hover{transform:translateY(-5px);border-color:var(--purple-light);box-shadow:0 16px 40px rgba(124,107,245,.2)}
+.svc-overview-card:hover::before{opacity:1}
+.svc-overview-card .svc-icon{width:48px;height:48px;margin:0 auto 12px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.svc-overview-card.tech .svc-icon{background:rgba(0,217,163,.12);color:var(--emerald)}
+.svc-overview-card.marketing .svc-icon{background:rgba(124,107,245,.12);color:var(--purple)}
+.svc-overview-card.sales .svc-icon{background:rgba(245,185,66,.12);color:var(--gold)}
+.svc-overview-card h4{font-family:var(--font-display);font-size:14px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+.svc-overview-card .svc-owner{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.svc-overview-card.tech .svc-owner{color:var(--emerald)}
+.svc-overview-card.marketing .svc-owner{color:var(--purple)}
+.svc-overview-card.sales .svc-owner{color:var(--gold)}
+.svc-overview-card p{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px}
+.svc-overview-card .svc-price{font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--gold)}
+.svc-overview-card .svc-price small{color:var(--muted);font-weight:400;font-size:11px}
+
+/* GUÍA AMPLIADA */
+.guide-section{background:linear-gradient(160deg,rgba(124,107,245,.08),var(--surface));border:1px solid var(--border);border-radius:24px;padding:40px;margin-top:32px}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+.guide-card{background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:24px;cursor:pointer;transition:.3s;text-align:center}
+.guide-card:hover{border-color:var(--emerald);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,217,163,.15)}
+.guide-card .guide-icon{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:rgba(0,217,163,.1);display:flex;align-items:center;justify-content:center;color:var(--emerald)}
+.guide-card h4{font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:8px}
+.guide-card p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.guide-card .guide-suggestion{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.05em}
+
+/* TARJETA "MÁS..." */
+.guide-card.more-card{background:linear-gradient(160deg,rgba(245,185,66,.08),var(--surface-2));border:2px dashed var(--gold)}
+.guide-card.more-card:hover{border-style:solid;border-color:var(--gold);box-shadow:0 16px 40px rgba(245,185,66,.2)}
+.guide-card.more-card .guide-icon{background:rgba(245,185,66,.12);color:var(--gold);width:72px;height:72px;font-size:36px;font-weight:800;font-family:var(--font-display)}
+.guide-card.more-card h4{color:var(--gold);font-size:18px}
+.guide-card.more-card .guide-suggestion{color:var(--emerald)}
+
+/* CONFIGURADOR */
+.configurator{display:grid;grid-template-columns:1fr 380px;gap:32px;margin-top:48px}
+@media(max-width:960px){.configurator{grid-template-columns:1fr}}
+.config-column{display:flex;flex-direction:column;gap:20px}
+
+.service-category{background:linear-gradient(160deg,var(--surface-2),var(--surface));border:1px solid var(--border);border-radius:20px;padding:28px;position:relative;overflow:hidden;transition:.3s}
+.service-category::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.service-category.tech::before{background:var(--emerald)}
+.service-category.marketing::before{background:var(--purple)}
+.service-category.sales::before{background:var(--gold)}
+.service-category:hover{border-color:var(--purple-light);transform:translateY(-3px);box-shadow:0 16px 40px rgba(124,107,245,.15)}
+
+.category-header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.category-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tech .category-icon{background:rgba(0,217,163,.12);color:var(--emerald)}
+.marketing .category-icon{background:rgba(124,107,245,.12);color:var(--purple)}
+.sales .category-icon{background:rgba(245,185,66,.12);color:var(--gold)}
+.category-header h3{font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-.01em}
+.category-header .owner{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-top:4px}
+.tech .owner{color:var(--emerald)}
+.marketing .owner{color:var(--purple)}
+.sales .owner{color:var(--gold)}
+
+.service-options{display:flex;flex-direction:column;gap:10px}
+.service-check{display:flex;flex-direction:column;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:.25s}
+.service-check:hover{border-color:var(--purple-light);background:var(--surface-2)}
+.service-check.checked{border-color:var(--emerald);background:rgba(0,217,163,.05)}
+.service-check input{display:none}
+.check-main{display:flex;align-items:flex-start;gap:14px}
+.checkbox-custom{width:22px;height:22px;border-radius:6px;border:2px solid var(--border);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.service-check.checked .checkbox-custom{background:var(--emerald);border-color:var(--emerald)}
+.service-check.checked .checkbox-custom::after{content:'✓';color:var(--ink);font-weight:800;font-size:13px}
+.check-content{flex:1}
+.check-content .name{font-family:var(--font-display);font-weight:600;font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.check-content .service-mini-icon{width:22px;height:22px;flex-shrink:0;color:var(--purple-light);opacity:.7}
+.check-content .desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:6px}
+.check-content .price{font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--gold)}
+.check-content .price small{color:var(--muted);font-weight:400;font-size:12px}
+
+.toggle-details{background:transparent;border:none;color:var(--purple-light);font-size:12px;font-weight:600;cursor:pointer;padding:6px 0;margin-top:8px;display:inline-flex;align-items:center;gap:6px;letter-spacing:.05em;transition:.2s}
+.toggle-details:hover{color:var(--emerald)}
+.toggle-details .arrow{transition:transform .3s;display:inline-block}
+.toggle-details.open .arrow{transform:rotate(180deg)}
+
+.service-details{max-height:0;overflow:hidden;transition:max-height .4s ease;margin-top:0}
+.service-details.open{max-height:1200px;margin-top:12px}
+.details-content{padding:14px;background:var(--surface-2);border-radius:10px;border-left:3px solid var(--purple-light)}
+.details-content h5{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;letter-spacing:.03em}
+.details-content ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.details-content li{font-size:12.5px;color:var(--muted);line-height:1.5;padding-left:20px;position:relative}
+.details-content li::before{content:'▸';position:absolute;left:4px;color:var(--emerald);font-weight:700}
+.details-content .details-note{margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);font-size:11.5px;color:var(--muted);font-style:italic}
+.details-content .details-functions{margin-top:14px;padding-top:14px;border-top:1px dashed var(--border)}
+.details-content .details-functions h6{font-family:var(--font-display);font-size:12px;font-weight:700;color:var(--purple-light);margin-bottom:10px;letter-spacing:.05em;text-transform:uppercase}
+.details-content .function-list{display:flex;flex-direction:column;gap:6px}
+.details-content .function-list .fn-item{font-size:12px;color:var(--text);padding:8px 10px;background:rgba(124,107,245,.06);border-radius:6px;border-left:2px solid var(--purple);line-height:1.5}
+
+.summary-panel{background:linear-gradient(160deg,var(--surface-2),var(--surface));border:2px solid var(--purple);border-radius:20px;padding:28px;position:sticky;top:100px;height:fit-content}
+.summary-panel h3{font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:4px}
+.summary-panel .subtitle{font-size:13px;color:var(--muted);margin-bottom:24px}
+.summary-items{display:flex;flex-direction:column;gap:12px;margin-bottom:24px;min-height:120px}
+.summary-item{display:flex;justify-content:space-between;align-items:flex-start;padding:12px;background:var(--surface);border-radius:10px;border-left:3px solid var(--emerald);font-size:13px}
+.summary-item.tech-item{border-left-color:var(--emerald)}
+.summary-item.marketing-item{border-left-color:var(--purple)}
+.summary-item.sales-item{border-left-color:var(--gold)}
+.summary-item .item-name{font-weight:600;flex:1}
+.summary-item .item-price{font-family:var(--font-display);font-weight:700;color:var(--gold);white-space:nowrap;margin-left:12px}
+.empty-state{text-align:center;padding:24px;color:var(--muted);font-size:14px;font-style:italic}
+
+.summary-total{padding:20px;background:rgba(124,107,245,.1);border-radius:12px;margin-bottom:20px;border:1px solid var(--purple)}
+.total-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+.total-value{font-family:var(--font-display);font-size:32px;font-weight:800;color:var(--text);letter-spacing:-.02em}
+.total-value small{font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
+.total-breakdown{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+.summary-cta{display:flex;flex-direction:column;gap:10px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:12px;font-family:var(--font-body);font-weight:600;font-size:15px;border:none;cursor:pointer;transition:.25s;text-decoration:none;line-height:1;text-align:center}
+.btn-primary{background:var(--emerald);color:var(--ink)}
+.btn-primary:hover{box-shadow:0 10px 36px rgba(0,217,163,.4);transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--emerald);color:var(--emerald);transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{box-shadow:0 10px 36px rgba(245,185,66,.4);transform:translateY(-2px)}
+.btn-whatsapp{background:#25D366;color:#fff}
+.btn-whatsapp:hover{box-shadow:0 10px 36px rgba(37,211,102,.4);transform:translateY(-2px)}
+
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:40px}
+.team-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:32px 24px;text-align:center;transition:.35s;position:relative}
+.team-card:hover{border-color:var(--purple-light);transform:translateY(-5px);box-shadow:0 24px 60px rgba(124,107,245,.3)}
+.avatar-wrap{position:relative;width:140px;height:140px;margin:0 auto 20px;border-radius:50%;padding:4px}
+.team-card.tech .avatar-wrap{background:linear-gradient(135deg,var(--emerald),var(--purple-light))}
+.team-card.marketing .avatar-wrap{background:linear-gradient(135deg,var(--purple),var(--emerald))}
+.team-card.sales .avatar-wrap{background:linear-gradient(135deg,var(--gold),var(--purple))}
+.avatar-img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:40px;color:var(--text)}
+.status-dot{position:absolute;bottom:8px;right:8px;width:18px;height:18px;border-radius:50%;background:#22C55E;border:3px solid var(--surface);box-shadow:0 0 0 2px #22C55E}
+.team-card h4{font-family:var(--font-display);font-size:22px;font-weight:700;margin-bottom:4px}
+.team-card .role{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:16px}
+.team-card.tech .role{color:var(--emerald)}
+.team-card.marketing .role{color:var(--purple)}
+.team-card.sales .role{color:var(--gold)}
+.team-card p{font-size:13.5px;color:var(--muted);line-height:1.65;margin-bottom:16px}
+
+.team-card .functions-preview{margin:16px 0;padding:14px;background:var(--surface-2);border-radius:12px;text-align:left}
+.team-card .functions-preview h5{font-family:var(--font-display);font-size:12px;font-weight:700;color:var(--text);margin-bottom:10px;letter-spacing:.05em;text-transform:uppercase}
+.team-card .functions-preview ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.team-card .functions-preview li{font-size:11.5px;color:var(--muted);padding-left:16px;position:relative;line-height:1.4}
+.team-card .functions-preview li::before{content:'▸';position:absolute;left:2px;font-weight:700}
+.team-card.tech .functions-preview li::before{color:var(--emerald)}
+.team-card.marketing .functions-preview li::before{color:var(--purple)}
+.team-card.sales .functions-preview li::before{color:var(--gold)}
+
+.tools-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
+.tool-tag{font-size:11px;padding:4px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:100px;color:var(--muted);font-weight:500}
+
+.team-illustration{display:flex;justify-content:center;gap:16px;margin:32px 0;flex-wrap:wrap}
+.illust-chip{display:flex;align-items:center;gap:10px;padding:10px 18px;background:var(--surface);border:1px solid var(--border);border-radius:100px;font-size:13px;color:var(--muted)}
+
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;transition:.3s}
+.info-card:hover{border-color:var(--purple-light);transform:translateY(-3px)}
+.info-card .label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+.info-card .value{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--text);margin-bottom:8px;letter-spacing:-.01em}
+.info-card p{font-size:13px;color:var(--muted);line-height:1.6}
+.info-card .info-icon{width:40px;height:40px;border-radius:10px;background:rgba(124,107,245,.1);display:flex;align-items:center;justify-content:center;color:var(--purple-light);margin-bottom:14px}
+
+footer{padding:60px 32px 40px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--border);background:var(--surface)}
+footer .foot-logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;font-family:var(--font-display);font-weight:800;letter-spacing:.15em;color:var(--text)}
+
+@media(prefers-reduced-motion:no-preference){
+  .fade-in{animation:fadeIn .8s cubic-bezier(.22,1,.36,1) both}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+}
+
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  section{padding:56px 0}
+  .hero{padding:60px 0 40px}
+  .hero h1{font-size:56px}
+  .summary-panel{position:static}
+  .lang-toggle button{padding:6px 12px;font-size:12px}
+  .guide-section{padding:24px}
+  .services-overview{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  .guide-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 
-<header>
-  <h1>VISION LOTE 2026</h1>
-  <div class="fecha" id="fechaActual">Cargando...</div>
-  <div class="reloj" id="reloj">--:--:--</div>
+<header class="top">
+  <div class="brand-mini">
+    <svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00D9A3"/><stop offset="50%" stop-color="#7C6BF5"/><stop offset="100%" stop-color="#F5B942"/></linearGradient></defs>
+      <path d="M 60 22 Q 100 45, 92 88 Q 60 78, 28 88 Q 20 45, 60 22 Z" stroke="url(#tg1)" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      <circle cx="60" cy="22" r="7" fill="#00D9A3"/><circle cx="92" cy="88" r="7" fill="#7C6BF5"/><circle cx="28" cy="88" r="7" fill="#F5B942"/>
+    </svg>
+    LOOP AVANTE
+  </div>
+  <div class="header-right">
+    <svg class="brazil-flag" viewBox="0 0 60 40" aria-label="Bandera de Brasil"><rect width="60" height="40" fill="#009C3B"/><polygon points="30,4 56,20 30,36 4,20" fill="#FFDF00"/><circle cx="30" cy="20" r="8" fill="#002776"/></svg>
+    <div class="lang-toggle">
+      <button class="active" onclick="setLang('es',this)">ES</button>
+      <button onclick="setLang('pt',this)">PT</button>
+      <button onclick="setLang('en',this)">EN</button>
+    </div>
+  </div>
 </header>
 
-<nav>
-  <button onclick="ir('historial',this)" class="active">Historial</button>
-  <button onclick="ir('actualizar',this)">Actualizar</button>
-  <button onclick="ir('m1',this)">Método 1</button>
-  <button onclick="ir('m2',this)">Método 2</button>
-  <button onclick="ir('m3',this)">Método 3</button>
-  <button onclick="ir('m4',this)">Método 4</button>
-</nav>
+<div class="wrap">
 
-<main>
-
-  <section id="historial" class="active">
-    <h2>Historial de sorteos</h2>
-    <div class="filtros">
-      <div><label>Lotería</label>
-        <select id="fLoteria"><option value="">Todas</option><option>GEORGIA</option><option>FLORIDA</option><option>NEW YORK</option></select>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content fade-in">
+      <svg class="logo-mark" viewBox="0 0 120 120" aria-label="Loop Avante mark">
+        <defs><linearGradient id="tg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00D9A3"/><stop offset="50%" stop-color="#7C6BF5"/><stop offset="100%" stop-color="#F5B942"/></linearGradient></defs>
+        <path d="M 60 22 Q 100 45, 92 88 Q 60 78, 28 88 Q 20 45, 60 22 Z" stroke="url(#tg2)" stroke-width="5" fill="none" stroke-linejoin="round"/>
+        <circle cx="60" cy="22" r="7" fill="#00D9A3"/><circle cx="92" cy="88" r="7" fill="#7C6BF5"/><circle cx="28" cy="88" r="7" fill="#F5B942"/>
+      </svg>
+      <h1>LOOP AVANTE</h1>
+      <div class="tagline" data-i18n="tagline">"Tres especialistas. Un ciclo."</div>
+      <div class="motto">
+        <strong data-i18n="mottoStrong">Excelencia técnica, creatividad estratégica y compromiso comercial en cada entrega.</strong><br>
+        <span data-i18n="mottoText">Calidad senior sin intermediarios. Construimos tu solución digital con transparencia total.</span>
       </div>
-      <div><label>Fecha</label><input type="date" id="fFecha"></div>
-      <button class="btn-sec" onclick="renderHistorial()">Filtrar</button>
-      <button class="btn-sec" onclick="limpiarFiltros()">Limpiar</button>
-    </div>
-    <div class="hist-wrap">
-      <table id="tablaHistorial">
-        <thead><tr><th>Fecha</th><th>Día</th><th>Lotería</th><th>Hora</th><th>E</th><th>F</th><th>G</th><th>H</th><th></th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <div class="nota">El último sorteo aparece arriba. F (primera) es el par de 2 dígitos que más paga en Pick 3. G y H forman el Pick 4.</div>
-  </section>
-
-  <section id="actualizar">
-    <h2>Actualizar base de datos</h2>
-    <div class="card">
-      <h3>Agregar un sorteo</h3>
-      <div class="form-grid">
-        <div><label>Fecha</label><input type="date" id="nFecha"></div>
-        <div><label>Día</label>
-          <select id="nDia"><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option></select>
-        </div>
-        <div><label>Lotería</label>
-          <select id="nLoteria"><option>GEORGIA</option><option>FLORIDA</option><option>NEW YORK</option></select>
-        </div>
-        <div><label>Hora</label>
-          <select id="nHora"><option>12:30:00</option><option>13:30:00</option><option>14:30:00</option><option>19:00:00</option><option>21:50:00</option><option>22:30:00</option><option>23:30:00</option></select>
-        </div>
-        <div><label>Centena (E)</label><input id="nE" maxlength="1" placeholder="0-9"></div>
-        <div><label>Primera (F)</label><input id="nF" maxlength="2" placeholder="00-99"></div>
-        <div><label>Segunda (G)</label><input id="nG" maxlength="2" placeholder="00-99"></div>
-        <div><label>Tercera (H)</label><input id="nH" maxlength="2" placeholder="00-99"></div>
+      <div class="cta-row">
+        <a href="#overview" class="btn btn-primary" data-i18n="ctaBuild">Ver nuestros servicios →</a>
+        <a href="#equipo" class="btn btn-secondary" data-i18n="ctaTeam">Conocer al equipo</a>
       </div>
-      <button class="btn" onclick="agregarSorteo()">Actualizar y guardar</button>
-      <div id="msgActualizar"></div>
-    </div>
-    <div class="card">
-      <h3>Respaldo</h3>
-      <div class="nota">Descarga una copia de tu historial para no perderlo si borras el navegador.</div>
-      <button class="btn-sec" style="margin-top:8px;" onclick="exportar()">Exportar JSON</button>
-      <input type="file" id="fileImport" accept=".json" style="margin-top:10px;" onchange="importarJSON(event)">
     </div>
   </section>
 
-  <section id="m1">
-    <h2>Método 1 · Caos Heurístico</h2>
-    <div class="metodo-desc">Recurrencia, atractores estadísticos, predictibilidad local y sensibilidad a condiciones iniciales sobre el historial completo del slot.</div>
-    <div id="resM1"></div>
+  <!-- VISTA GENERAL -->
+  <section id="overview">
+    <div class="eyebrow" data-i18n="eyebrowOverview">01 · Nuestros servicios</div>
+    <h2 data-i18n="overviewTitle">11 servicios. 3 especialistas. 1 ciclo.</h2>
+    <p class="lead" data-i18n="overviewLead">Vista general de todo lo que Loop Avante puede hacer por tu comercio. Haz clic en cualquier servicio para ir directamente al constructor.</p>
+
+    <div class="services-overview">
+      <div class="svc-overview-card tech" onclick="scrollToService('landing')">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div>
+        <h4 data-i18n="svcLanding">Landing Page profesional</h4>
+        <div class="svc-owner">Elton Ali</div>
+        <p data-i18n="ovLanding">Página única optimizada para conversión.</p>
+        <div class="svc-price">R$ 1.500 – 3.000</div>
+      </div>
+      <div class="svc-overview-card tech" onclick="scrollToService('site')">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h4 data-i18n="svcSite">Sitio institucional</h4>
+        <div class="svc-owner">Elton Ali</div>
+        <p data-i18n="ovSite">Múltiples páginas, blog y SEO.</p>
+        <div class="svc-price">R$ 3.500 – 8.000</div>
+      </div>
+      <div class="svc-overview-card tech" onclick="scrollToService('ecommerce')">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+        <h4 data-i18n="svcEcommerce">E-commerce</h4>
+        <div class="svc-owner">Elton Ali</div>
+        <p data-i18n="ovEcommerce">Tienda online con pagos y envíos.</p>
+        <div class="svc-price">R$ 8.000 – 15.000</div>
+      </div>
+      <div class="svc-overview-card tech" onclick="scrollToService('mantenimiento')">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h4 data-i18n="svcMaintenance">Mantenimiento</h4>
+        <div class="svc-owner">Elton Ali</div>
+        <p data-i18n="ovMaintenance">Respaldos, actualizaciones y soporte.</p>
+        <div class="svc-price">R$ 400 – 900<small data-i18n="perMonth">/mes</small></div>
+      </div>
+      <div class="svc-overview-card marketing" onclick="scrollToService('redes')">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+        <h4 data-i18n="svcSocial">Redes sociales</h4>
+        <div class="svc-owner">Yoisielis</div>
+        <p data-i18n="ovSocial">12 publicaciones/mes + informe.</p>
+        <div class="svc-price">R$ 1.200 – 2.500<small data-i18n="perMonth">/mes</small></div>
+      </div>
+      <div class="svc-overview-card marketing" onclick="scrollToService('identidad')">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 22a10 10 0 0 1 0-20c3 0 5 2 6 4 1-1 3-1 4 0 2 2 2 5 0 7-2 2-5 3-8 3-2 0-3 1-3 3 0 1 0 2 1 3z"/></svg></div>
+        <h4 data-i18n="svcIdentity">Identidad visual</h4>
+        <div class="svc-owner">Yoisielis</div>
+        <p data-i18n="ovIdentity">Logo, colores, tipografías y manual.</p>
+        <div class="svc-price">R$ 1.800 – 3.500</div>
+      </div>
+      <div class="svc-overview-card marketing" onclick="scrollToService('trafico')">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h4 data-i18n="svcTraffic">Tráfico pago</h4>
+        <div class="svc-owner">Yoisielis</div>
+        <p data-i18n="ovTraffic">Meta Ads en Facebook e Instagram.</p>
+        <div class="svc-price">R$ 800 – 2.000<small data-i18n="perMonth">/mes</small></div>
+      </div>
+      <div class="svc-overview-card marketing" onclick="scrollToService('video')">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
+        <h4 data-i18n="svcVideo">Videos / Reels</h4>
+        <div class="svc-owner">Yoisielis</div>
+        <p data-i18n="ovVideo">Grabación, edición y subtítulos.</p>
+        <div class="svc-price">R$ 900 – 2.200</div>
+      </div>
+      <div class="svc-overview-card sales" onclick="scrollToService('diagnostico')">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <h4 data-i18n="svcDiagnosis">Diagnóstico</h4>
+        <div class="svc-owner">Ernesto</div>
+        <p data-i18n="ovDiagnosis">Análisis de tu comercio y competencia.</p>
+        <div class="svc-price">R$ 800 – 1.500</div>
+      </div>
+      <div class="svc-overview-card sales" onclick="scrollToService('estrategia')">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <h4 data-i18n="svcStrategy">Estrategia comercial</h4>
+        <div class="svc-owner">Ernesto</div>
+        <p data-i18n="ovStrategy">Plan de captación y guion de ventas.</p>
+        <div class="svc-price">R$ 1.500 – 2.800</div>
+      </div>
+      <div class="svc-overview-card sales" onclick="scrollToService('acompanhamento')">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h4 data-i18n="svcFollowup">Acompañamiento</h4>
+        <div class="svc-owner">Ernesto</div>
+        <p data-i18n="ovFollowup">Clientes, cobros y alianzas.</p>
+        <div class="svc-price">R$ 1.000 – 2.000<small data-i18n="perMonth">/mes</small></div>
+      </div>
+    </div>
   </section>
 
-  <section id="m2">
-    <h2>Método 2 · Caos Formal</h2>
-    <div class="metodo-desc">Mapa de retorno de centenas, entropía de permutación, dimensión de correlación y reconstrucción del espacio de fases.</div>
-    <div id="resM2"></div>
+  <!-- CONFIGURADOR -->
+  <section id="configurador">
+    <div class="eyebrow" data-i18n="eyebrowServices">02 · Constructor de Soluciones</div>
+    <h2 data-i18n="configTitle">Construye tu paquete a medida</h2>
+    <p class="lead" data-i18n="configLead">Selecciona los servicios que necesitas. El precio, el tiempo estimado y el especialista responsable se actualizan en tiempo real. Sin sorpresas, sin letra pequeña.</p>
+
+    <!-- GUÍA AMPLIADA CON 9 OPCIONES -->
+    <div class="guide-section">
+      <h3 style="font-family:var(--font-display);font-size:22px;font-weight:700;margin-bottom:8px" data-i18n="guideTitle">¿No sabes qué necesitas?</h3>
+      <p style="color:var(--muted);font-size:15px" data-i18n="guideLead">Identifica tu situación y te sugerimos los servicios más adecuados. Si tu caso es diferente, usa la última opción.</p>
+      
+      <div class="guide-grid">
+        <!-- 1 -->
+        <div class="guide-card" onclick="suggestServices(['landing','identidad'])">
+          <div class="guide-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <h4 data-i18n="guide1Title">"No tengo presencia online"</h4>
+          <p data-i18n="guide1Desc">Mi comercio no aparece en Google ni tiene redes sociales.</p>
+          <div class="guide-suggestion" data-i18n="guide1Suggest">→ Landing + Identidad visual</div>
+        </div>
+
+        <!-- 2 -->
+        <div class="guide-card" onclick="suggestServices(['redes','trafico'])">
+          <div class="guide-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg></div>
+          <h4 data-i18n="guide2Title">"Tengo clientes pero quiero más"</h4>
+          <p data-i18n="guide2Desc">Ya vendo, pero necesito atraer más clientes de forma constante.</p>
+          <div class="guide-suggestion" data-i18n="guide2Suggest">→ Redes sociales + Tráfico pago</div>
+        </div>
+
+        <!-- 3 -->
+        <div class="guide-card" onclick="suggestServices(['ecommerce','mantenimiento'])">
+          <div class="guide-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+          <h4 data-i18n="guide3Title">"Quiero vender online"</h4>
+          <p data-i18n="guide3Desc">Mis productos deben poder comprarse por internet, 24/7.</p>
+          <div class="guide-suggestion" data-i18n="guide3Suggest">→ E-commerce + Mantenimiento</div>
+        </div>
+
+        <!-- 4 -->
+        <div class="guide-card" onclick="suggestServices(['diagnostico','estrategia'])">
+          <div class="guide-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <h4 data-i18n="guide4Title">"No sé qué está fallando"</h4>
+          <p data-i18n="guide4Desc">Siento que algo no funciona en mi negocio pero no sé qué es.</p>
+          <div class="guide-suggestion" data-i18n="guide4Suggest">→ Diagnóstico + Estrategia comercial</div>
+        </div>
+
+        <!-- 5 NUEVO -->
+        <div class="guide-card" onclick="suggestServices(['identidad','redes'])">
+          <div class="guide-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+          <h4 data-i18n="guide5Title">"Mi imagen se ve amateur"</h4>
+          <p data-i18n="guide5Desc">Mi logo, colores y publicaciones no transmiten profesionalismo.</p>
+          <div class="guide-suggestion" data-i18n="guide5Suggest">→ Identidad visual + Redes sociales</div>
+        </div>
+
+        <!-- 6 NUEVO -->
+        <div class="guide-card" onclick="suggestServices(['site','trafico'])">
+          <div class="guide-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <h4 data-i18n="guide6Title">"Quiero aparecer en Google Maps"</h4>
+          <p data-i18n="guide6Desc">Los clientes de mi zona deben encontrarme fácilmente.</p>
+          <div class="guide-suggestion" data-i18n="guide6Suggest">→ Sitio institucional + Tráfico pago</div>
+        </div>
+
+        <!-- 7 NUEVO -->
+        <div class="guide-card" onclick="suggestServices(['video','redes'])">
+          <div class="guide-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
+          <h4 data-i18n="guide7Title">"Quiero videos profesionales"</h4>
+          <p data-i18n="guide7Desc">Necesito Reels y videos que realmente generen interacción.</p>
+          <div class="guide-suggestion" data-i18n="guide7Suggest">→ Videos / Reels + Redes sociales</div>
+        </div>
+
+        <!-- 8 NUEVO -->
+        <div class="guide-card" onclick="suggestServices(['acompanhamento','redes','mantenimiento'])">
+          <div class="guide-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <h4 data-i18n="guide8Title">"Quiero que alguien lo gestione todo"</h4>
+          <p data-i18n="guide8Desc">No tengo tiempo. Necesito un equipo que se encargue de todo.</p>
+          <div class="guide-suggestion" data-i18n="guide8Suggest">→ Acompañamiento + Redes + Mantenimiento</div>
+        </div>
+
+        <!-- 9 NUEVO - MÁS... -->
+        <div class="guide-card more-card" onclick="openMoreHelp()">
+          <div class="guide-icon">+</div>
+          <h4 data-i18n="guide9Title">¿Tu caso es diferente?</h4>
+          <p data-i18n="guide9Desc">Cuéntanos qué necesitas y te armamos un paquete a medida con los 3 especialistas.</p>
+          <div class="guide-suggestion" data-i18n="guide9Suggest">→ Hablar directamente con Ernesto</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="configurator">
+      <div class="config-column">
+
+        <!-- TECNOLOGÍA -->
+        <div class="service-category tech">
+          <div class="category-header">
+            <div class="category-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <div>
+              <h3 data-i18n="techTitle">Tecnología y Desarrollo</h3>
+              <div class="owner" data-i18n="techOwner">Responsable: Elton Ali</div>
+            </div>
+          </div>
+          <div class="service-options">
+
+            <label class="service-check" id="svc-landing" data-service="landing" data-price="2500" data-time="7-14" data-owner="Elton" data-name-es="Landing Page profesional" data-name-pt="Landing Page profissional" data-name-en="Professional Landing Page">
+              <input type="checkbox">
+              <div class="check-main">
+                <div class="checkbox-custom"></div>
+                <div class="check-content">
+                  <div class="name"><svg class="service-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg><span data-i18n="svcLanding">Landing Page profesional</span></div>
+                  <div class="desc" data-i18n="descLanding">Una sola página enfocada en convertir visitantes en clientes. Ideal para presentar tu negocio, recibir consultas por WhatsApp y aparecer en Google.</div>
+                  <div class="price" data-i18n="priceLanding">R$ 1.500 – R$ 3.000 <small>· pago único · 7-14 días</small></div>
+                  <button type="button" class="toggle-details" onclick="toggleDetails(event, this)"><span data-i18n="seeMore">Ver qué incluye</span> <span class="arrow">▾</span></button>
+                  <div class="service-details">
+                    <div class="details-content">
+                      <h5 data-i18n="landingIncludes">Qué incluye este servicio:</h5>
+                      <ul>
+                        <li data-i18n="landingI1">Diseño adaptado a móviles y computadoras</li>
+                        <li data-i18n="landingI2">Formulario de contacto y botón directo a WhatsApp</li>
+                        <li data-i18n="landingI3">Configuración de dominio (.com.br) y alojamiento</li>
+                        <li data-i18n="landingI4">Correo profesional (tu@tunegocio.com.br)</li>
+                        <li data-i18n="landingI5">Optimización básica para Google (SEO)</li>
+                        <li data-i18n="landingI6">Pruebas en computadora y teléfono antes de publicar</li>
+                      </ul>
+                      <div class="details-functions">
+                        <h6 data-i18n="eltonFunctions">Funciones de Elton en este proyecto:</h6>
+                        <div class="function-list">
+                          <div class="fn-item" data-i18n="eltonFn1">1. Evaluar y presupuestar el trabajo técnico: horas, dependencias, materiales y plazo.</div>
+                          <div class="fn-item" data-i18n="eltonFn2">2. Construir la página: adaptar a móviles, formularios, enlaces a WhatsApp.</div>
+                          <div class="fn-item" data-i18n="eltonFn3">3. Configurar dominio, alojamiento, correo y conexión segura.</div>
+                          <div class="fn-item" data-i18n="eltonFn4">4. Revisar calidad antes de publicar: enlaces, formularios, recorrido del usuario.</div>
+                          <div class="fn-item" data-i18n="eltonFn5">5. Cuidar accesos y respaldos: inventario de cuentas, autenticación adicional.</div>
+                          <div class="fn-item" data-i18n="eltonFn6">6. Documentar y enseñar el uso: guía breve, accesos acordados, formación.</div>
+                        </div>
+                      </div>
+                      <div class="details-note" data-i18n="landingNote">Ideal para: comercios que empiezan, servicios profesionales, eventos o productos únicos.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </label>
+
+            <label class="service-check" id="svc-site" data-service="site" data-price="5500" data-time="21-45" data-owner="Elton" data-name-es="Sitio institucional completo" data-name-pt="Site institucional completo" data-name-en="Complete institutional website">
+              <input type="checkbox">
+              <div class="check-main">
+                <div class="checkbox-custom"></div>
+                <div class="check-content">
+                  <div class="name"><svg class="service-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span data-i18n="svcSite">Sitio institucional completo</span></div>
+                  <div class="desc" data-i18n="descSite">Varias páginas con información completa de tu negocio: quiénes somos, servicios, blog y contacto. Para comercios que quieren transmitir seriedad y confianza.</div>
+                  <div class="price" data-i18n="priceSite">R$ 3.500 – R$ 8.000 <small>· pago único · 21-45 días</small></div>
+                  <button type="button" class="toggle-details" onclick="toggleDetails(event, this)"><span data-i18n="seeMore">Ver qué incluye</span> <span class="arrow">▾</span></button>
+                  <div class="service-details">
+                    <div class="details-content">
+                      <h5 data-i18n="siteIncludes">Qué incluye este servicio:</h5>
+                      <ul>
+                        <li data-i18n="siteI1">Hasta 8 páginas (inicio, servicios, nosotros, contacto, etc.)</li>
+                        <li data-i18n="siteI2">Blog integrado para publicar artículos</li>
+                        <li data-i18n="siteI3">SEO técnico avanzado para aparecer mejor en Google</li>
+                        <li data-i18n="siteI4">Dominio, alojamiento y correo profesional configurados</li>
+                        <li data-i18n="siteI5">Panel para que tú mismo edites textos y fotos</li>
+                        <li data-i18n="siteI6">Guía de uso y formación básica incluida</li>
+                      </ul>
+                      <div class="details-functions">
+                        <h6 data-i18n="eltonFunctions">Funciones de Elton en este proyecto:</h6>
+                        <div class="function-list">
+                          <div class="fn-item" data-i18n="eltonFn1">1. Evaluar y presupuestar el trabajo técnico.</div>
+                          <div class="fn-item" data-i18n="eltonFn7">2. Construir la presencia digital con WordPress: páginas, blog, SEO técnico.</div>
+                          <div class="fn-item" data-i18n="eltonFn8">3. Configurar dominio, alojamiento, correo y conexión segura.</div>
+                          <div class="fn-item" data-i18n="eltonFn4">4. Revisar calidad antes de publicar en computadora y teléfono.</div>
+                          <div class="fn-item" data-i18n="eltonFn5">5. Cuidar accesos y respaldos del sitio.</div>
+                          <div class="fn-item" data-i18n="eltonFn6">6. Documentar y enseñar el uso del panel de administración.</div>
+                        </div>
+                      </div>
+                      <div class="details-note" data-i18n="siteNote">Ideal para: empresas establecidas, consultorios, estudios profesionales, restaurantes.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </label>
+
+            <label class="service-check" id="svc-ecommerce" data-service="ecommerce" data-price="11000" data-time="45-90" data-owner="Elton" data-name-es="Tienda online (E-commerce)" data-name-pt="Loja online (E-commerce)" data-name-en="Online store (E-commerce)">
+              <input type="checkbox">
+              <div class="check-main">
+                <div class="checkbox-custom"></div>
+                <div class="check-content">
+                  <div class="name"><svg class="service-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span data-i18n="svcEcommerce">Tienda online (E-commerce)</span></div>
+                  <div class="desc" data-i18n="descEcommerce">Vende tus productos por internet las 24 horas. Pagos seguros, gestión de inventario y envíos configurados. Tu comercio abierto incluso cuando tú descansas.</div>
+                  <div class="price" data-i18n="priceEcommerce">R$ 8.000 – R$ 15.000 <small>· pago único · 45-90 días</small></div>
+                  <button type="button" class="toggle-details" onclick="toggleDetails(event, this)"><span data-i18n="seeMore">Ver qué incluye</span> <span class="arrow">▾</span></button>
+                  <div class="service-details">
+                    <div class="details-content">
+                      <h5 data-i18n="ecommerceIncludes">Qué incluye este servicio:</h5>
+                      <ul>
+                        <li data-i18n="ecommerceI1">Catálogo de productos con fotos, precios y descripciones</li>
+                        <li data-i18n="ecommerceI2">Integración con pasarelas de pago (Pix, tarjeta, boleto)</li>
+                        <li data-i18n="ecommerceI3">Cálculo automático de envíos por CEP</li>
+                        <li data-i18n="ecommerceI4">Panel para gestionar pedidos, stock y clientes</li>
+                        <li data-i18n="ecommerceI5">Pruebas completas de compra antes de lanzar</li>
+                        <li data-i18n="ecommerceI6">Formación para que gestiones tu tienda de forma autónoma</li>
+                      </ul>
+                      <div class="details-functions">
+                        <h6 data-i18n="eltonFunctions">Funciones de Elton en este proyecto:</h6>
+                        <div class="function-list">
+                          <div class="fn-item" data-i18n="eltonFn9">1. Configurar tienda sobre WooCommerce o plataforma similar.</div>
+                          <div class="fn-item" data-i18n="eltonFn10">2. Probar pagos, entregas y confirmaciones antes de publicar.</div>
+                          <div class="fn-item" data-i18n="eltonFn11">3. Dividir la solución en fases con aceptación definida.</div>
+                          <div class="fn-item" data-i18n="eltonFn4">4. Revisar calidad antes de publicar.</div>
+                          <div class="fn-item" data-i18n="eltonFn5">5. Cuidar accesos y respaldos de la tienda.</div>
+                          <div class="fn-item" data-i18n="eltonFn6">6. Documentar y enseñar el uso del panel de administración.</div>
+                        </div>
+                      </div>
+                      <div class="details-note" data-i18n="ecommerceNote">Ideal para: tiendas de ropa, alimentación, artesanía, productos especializados.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </label>
+
+            <label class="service-check" id="svc-mantenimiento" data-service="mantenimiento" data-price="600" data-time="mensual" data-owner="Elton" data-name-es="Mantenimiento técnico mensual" data-name-pt="Manutenção técnica mensal" data-name-en="Monthly technical maintenance">
+              <input type="checkbox">
+              <div class="check-main">
+                <div class="checkbox-custom"></div>
+                <div class="check-content">
+                  <div class="name"><svg class="service-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span data-i18n="svcMaintenance">Mantenimiento técnico mensual</span></div>
+                  <div class="desc" data-i18n="descMaintenance">Tu sitio siempre funcionando. Respaldos, actualizaciones, corrección de errores y soporte continuo. Para que no tengas que preocuparte por lo técnico.</div>
+                  <div class="price" data-i18n="priceMaintenance">R$ 400 – R$ 900 <small data-i18n="perMonth">/mes</small></div>
+                  <button type="button" class="toggle-details" onclick="toggleDetails(event, this)"><span data-i18n="seeMore">Ver qué incluye</span> <span class="arrow">▾</span></button>
+                  <div class="service-details">
+                    <div class="details-content">
+                      <h5 data-i18n="maintenanceIncludes">Qué incluye este servicio:</h5>
+                      <ul>
+                        <li data-i18n="maintenanceI1">Respaldos automáticos semanales</li>
+                        <li data-i18n="maintenanceI2">Actualizaciones de seguridad del sistema</li>
+                        <li data-i18n="maintenanceI3">Corrección de errores y fallos técnicos</li>
+                        <li data-i18n="maintenanceI4">Monitoreo de disponibilidad 24/7</li>
+                        <li data-i18n="maintenanceI5">Pequeños ajustes de contenido incluidos</li>
+                        <li data-i18n="maintenanceI6">Informe mensual de estado</li>
+                      </ul>
+                      <div class="details-functions">
+                        <h6 data-i18n="eltonFunctions">Funciones de Elton en este servicio:</h6>
+                        <div class="function-list">
+                          <div class="fn-item" data-i18n="eltonFn12">1. Atender mantenimiento e incidencias: revisar solicitudes, estimar prioridad y resolver.</div>
+                          <div class="fn-item" data-i18n="eltonFn5">2. Cuidar accesos y respaldos: inventario, copias de seguridad, probar recuperación.</div>
+                          <div class="fn-item" data-i18n="eltonFn13">3. Registrar qué se hizo y cuánto tiempo consumió.</div>
+                          <div class="fn-item" data-i18n="eltonFn14">4. Comunicar a Ernesto las ampliaciones de alcance y los plazos.</div>
+                          <div class="fn-item" data-i18n="eltonFn15">5. Cada mes comprobar respaldos, accesos y renovaciones.</div>
+                        </div>
+                      </div>
+                      <div class="details-note" data-i18n="maintenanceNote">Recomendado para cualquier sitio o tienda online que ya esté funcionando.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- MARKETING -->
+        <div class="service-category marketing">
+          <div class="category-header">
+            <div class="category-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div>
+              <h3 data-i18n="marketingTitle">Marketing y Contenidos</h3>
+              <div class="owner" data-i18n="marketingOwner">Responsable: Yoisielis</div>
+            </div>
+          </div>
+          <div class="service-options">
+
+            <label class="service-check" id="svc-redes" data-service="redes" data-price="1800" data-time="mensual" data-owner="Yoisielis" data-name-es="Gestión de redes sociales" data-name-pt="Gestão de redes sociais" data-name-en="Social media management">
+              <input type="checkbox">
+              <div class="check-main">
+                <div class="checkbox-custom"></div>
+                <div class="check-content">
+                  <div class="name"><svg class="service-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span data-i18n="svcSocial">Gestión de redes sociales</span></div>
+                  <div class="desc" data-i18n="descSocial">Tu comercio presente en Instagram y Facebook con contenido profesional cada semana. Nosotros creamos, diseñamos y publicamos. Tú solo apruebas.</div>
+                  <div class="price" data-i18n="priceSocial">R$ 1.200 – R$ 2.500 <small data-i18n="perMonth">/mes</small></div>
+                  <button type="button" class="toggle-details" onclick="toggleDetails(event, this)"><span data-i18n="seeMore">Ver qué incluye</span> <span class="arrow">▾</span></button>
+                  <div class="service-details">
+                    <div class="details-content">
+                      <h5 data-i18n="socialIncludes">Qué incluye este servicio:</h5>
+                      <ul>
+                        <li data-i18n="socialI1">12 publicaciones profesionales al mes (3 por semana)</li>
+                        <li data-i18n="socialI2">Calendario editorial mensual aprobado contigo</li>
+                        <li data-i18n="socialI3">Diseño gráfico de cada pieza</li>
+                        <li data-i18n="socialI4">Textos persuasivos en portugués</li>
+                        <li data-i18n="socialI5">Programación y publicación automática</li>
+                        <li data-i18n="socialI6">Informe mensual con resultados y recomendaciones</li>
+                      </ul>
+                      <div class="details-functions">
+                        <h6 data-i18n="yoiFunctions">Funciones de Yoisielis en este servicio:</h6>
+                        <div class="function-list">
+                          <div class="fn-item" data-i18n="yoiFn1">1. Comprender el negocio y su público: productos, compradores, diferencias comerciales.</div>
+                          <div class="fn-item" data-i18n="yoiFn2">2. Preparar la identidad y el mensaje: tono, colores, tipografías.</div>
+                          <div class="fn-item" data-i18n="yoiFn3">3. Organizar el calendario de contenidos: temas, formatos, canales y fechas.</div>
+                          <div class="fn-item" data-i18n="yoiFn4">4. Producir y revisar las piezas: textos, diseños, subtítulos, formatos.</div>
+                          <div class="fn-item" data-i18n="yoiFn5">5. Gestionar publicaciones y perfiles en Meta Business Suite.</div>
+                          <div class="fn-item" data-i18n="yoiFn6">6. Medir y explicar los resultados con informe mensual.</div>
+                        </div>
+                      </div>
+                      <div class="details-note" data-i18n="socialNote">Ideal para: comercios que quieren crecer en redes sin dedicar tiempo a crear contenido.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </label>
+
+            <label class="service-check" id="svc-identidad" data-service="identidad" data-price="2500" data-time="14-21" data-owner="Yoisielis" data-name-es="Identidad visual y marca" data-name-pt="Identidade visual e marca" data-name-en="Visual identity and branding">
+              <input type="checkbox">
+              <div class="check-main">
+                <div class="checkbox-custom"></div>
+                <div class="check-content">
+                  <div class="name"><svg class="service-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 22a10 10 0 0 1 0-20c3 0 5 2 6 4 1-1 3-1 4 0 2 2 2 5 0 7-2 2-5 3-8 3-2 0-3 1-3 3 0 1 0 2 1 3z"/></svg><span data-i18n="svcIdentity">Identidad visual y marca</span></div>
+                  <div class="desc" data-i18n="descIdentity">Un logotipo profesional, colores que representan tu negocio y una imagen coherente en todos lados. Para dejar de parecer improvisado y transmitir confianza.</div>
+                  <div class="price" data-i18n="priceIdentity">R$ 1.800 – R$ 3.500 <small>· pago único · 14-21 días</small></div>
+                  <button type="button" class="toggle-details" onclick="toggleDetails(event, this)"><span data-i18n="seeMore">Ver qué incluye</span> <span class="arrow">▾</span></button>
+                  <div class="service-details">
+                    <div class="details-content">
+                      <h5 data-i18n="identityIncludes">Qué incluye este servicio:</h5>
+                      <ul>
+                        <li data-i18n="identityI1">Logotipo principal y versiones alternativas</li>
+                        <li data-i18n="identityI2">Paleta de colores de marca</li>
+                        <li data-i18n="identityI3">Tipografías recomendadas</li>
+                        <li data-i18n="identityI4">Tono de voz y estilo de comunicación</li>
+                        <li data-i18n="identityI5">Manual básico de uso de marca</li>
+                        <li data-i18n="identityI6">Archivos editables en todos los formatos</li>
+                      </ul>
+                      <div class="details-functions">
+                        <h6 data-i18n="yoiFunctions">Funciones de Yoisielis en este servicio:</h6>
+                        <div class="function-list">
+                          <div class="fn-item" data-i18n="yoiFn7">1. Comprender el negocio y su público objetivo.</div>
+                          <div class="fn-item" data-i18n="yoiFn8">2. Preparar la identidad y el mensaje: logotipos, catálogos, piezas comerciales.</div>
+                          <div class="fn-item" data-i18n="yoiFn9">3. Mantener originales y comprobar permisos de recursos utilizados.</div>
+                          <div class="fn-item" data-i18n="yoiFn4">4. Producir y revisar las piezas con calidad profesional.</div>
+                          <div class="fn-item" data-i18n="yoiFn10">5. Conservar archivos editables y versiones finales.</div>
+                        </div>
+                      </div>
+                      <div class="details-note" data-i18n="identityNote">Imprescindible antes de cualquier otro servicio de marketing o web.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </label>
+
+            <label class="service-check" id="svc-trafico" data-service="trafico" data-price="1400" data-time="mensual" data-owner="Yoisielis" data-name-es="Tráfico pago (Meta Ads)" data-name-pt="Tráfego pago (Meta Ads)" data-name-en="Paid traffic (Meta Ads)">
+              <input type="checkbox">
+              <div class="check-main">
+                <div class="checkbox-custom"></div>
+                <div class="check-content">
+                  <div class="name"><svg class="service-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span data-i18n="svcTraffic">Tráfico pago (Meta Ads)</span></div>
+                  <div class="desc" data-i18n="descTraffic">Anuncios pagados en Facebook e Instagram para llegar a clientes específicos de tu zona. Resultados medibles desde el primer día. La inversión publicitaria se paga aparte.</div>
+                  <div class="price" data-i18n="priceTraffic">R$ 800 – R$ 2.000 <small data-i18n="perMonthFees">/mes (honorarios)</small></div>
+                  <button type="button" class="toggle-details" onclick="toggleDetails(event, this)"><span data-i18n="seeMore">Ver qué incluye</span> <span class="arrow">▾</span></button>
+                  <div class="service-details">
+                    <div class="details-content">
+                      <h5 data-i18n="trafficIncludes">Qué incluye este servicio:</h5>
+                      <ul>
+                        <li data-i18n="trafficI1">Estrategia de campañas según tus objetivos</li>
+                        <li data-i18n="trafficI2">Creación de los anuncios (imagen + texto)</li>
+                        <li data-i18n="trafficI3">Segmentación por zona, edad e intereses</li>
+                        <li data-i18n="trafficI4">Optimización semanal de las campañas</li>
+                        <li data-i18n="trafficI5">Informe mensual de resultados</li>
+                        <li data-i18n="trafficI6">Tú apruebas el presupuesto publicitario</li>
+                      </ul>
+                      <div class="details-functions">
+                        <h6 data-i18n="yoiFunctions">Funciones de Yoisielis en este servicio:</h6>
+                        <div class="function-list">
+                          <div class="fn-item" data-i18n="yoiFn11">1. Conducir la publicidad contratada en Meta Ads Manager.</div>
+                          <div class="fn-item" data-i18n="yoiFn12">2. Preparar objetivo, audiencia, piezas y presupuesto.</div>
+                          <div class="fn-item" data-i18n="yoiFn13">3. Coordinar con Elton la medición técnica.</div>
+                          <div class="fn-item" data-i18n="yoiFn14">4. Registrar los cambios de campaña.</div>
+                          <div class="fn-item" data-i18n="yoiFn6">5. Medir y explicar los resultados mensualmente.</div>
+                        </div>
+                      </div>
+                      <div class="details-note" data-i18n="trafficNote">Recomendado cuando ya tienes una base mínima (web o redes) donde enviar a los clientes.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </label>
+
+            <label class="service-check" id="svc-video" data-service="video" data-price="1500" data-time="7-14" data-owner="Yoisielis" data-name-es="Video institucional / Reels" data-name-pt="Vídeo institucional / Reels" data-name-en="Institutional video / Reels">
+              <input type="checkbox">
+              <div class="check-main">
+                <div class="checkbox-custom"></div>
+                <div class="check-content">
+                  <div class="name"><svg class="service-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg><span data-i18n="svcVideo">Video institucional / Reels</span></div>
+                  <div class="desc" data-i18n="descVideo">Videos profesionales para presentar tu negocio o productos. Grabación, edición, subtítulos y formato optimizado para redes sociales. Lo que más engagement genera hoy.</div>
+                  <div class="price" data-i18n="priceVideo">R$ 900 – R$ 2.200 <small>· por video · 7-14 días</small></div>
+                  <button type="button" class="toggle-details" onclick="toggleDetails(event, this)"><span data-i18n="seeMore">Ver qué incluye</span> <span class="arrow">▾</span></button>
+                  <div class="service-details">
+                    <div class="details-content">
+                      <h5 data-i18n="videoIncludes">Qué incluye este servicio:</h5>
+                      <ul>
+                        <li data-i18n="videoI1">Guion y planificación del video</li>
+                        <li data-i18n="videoI2">Grabación con equipo básico (luz + micrófono)</li>
+                        <li data-i18n="videoI3">Edición profesional con cortes dinámicos</li>
+                        <li data-i18n="videoI4">Subtítulos integrados</li>
+                        <li data-i18n="videoI5">Formatos adaptados (Reels, Stories, Feed)</li>
+                        <li data-i18n="videoI6">Entrega en alta calidad lista para publicar</li>
+                      </ul>
+                      <div class="details-functions">
+                        <h6 data-i18n="yoiFunctions">Funciones de Yoisielis en este servicio:</h6>
+                        <div class="function-list">
+                          <div class="fn-item" data-i18n="yoiFn15">1. Planificar el video: guion, formato, canal y objetivo.</div>
+                          <div class="fn-item" data-i18n="yoiFn16">2. Organizar las grabaciones con equipo básico.</div>
+                          <div class="fn-item" data-i18n="yoiFn17">3. Editar videos con CapCut: clips, sonido, subtítulos.</div>
+                          <div class="fn-item" data-i18n="yoiFn18">4. Revisar portugués, datos, precios, enlaces y formatos.</div>
+                          <div class="fn-item" data-i18n="yoiFn19">5. Conservar archivos editables y versiones finales.</div>
+                        </div>
+                      </div>
+                      <div class="details-note" data-i18n="videoNote">Los videos en Reels generan hasta 5 veces más interacción que las imágenes estáticas.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- COMERCIAL -->
+        <div class="service-category sales">
+          <div class="category-header">
+            <div class="category-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg></div>
+            <div>
+              <h3 data-i18n="salesTitle">Comercial y Clientes</h3>
+              <div class="owner" data-i18n="salesOwner">Responsable: Ernesto</div>
+            </div>
+          </div>
+          <div class="service-options">
+
+            <label class="service-check" id="svc-diagnostico" data-service="diagnostico" data-price="1200" data-time="7" data-owner="Ernesto" data-name-es="Diagnóstico comercial" data-name-pt="Diagnóstico comercial" data-name-en="Commercial diagnosis">
+              <input type="checkbox">
+              <div class="check-main">
+                <div class="checkbox-custom"></div>
+                <div class="check-content">
+                  <div class="name"><svg class="service-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-i18n="svcDiagnosis">Diagnóstico comercial</span></div>
+                  <div class="desc" data-i18n="descDiagnosis">Analizamos tu comercio, tu competencia y tus canales públicos. Te decimos qué está funcionando, qué no, y dónde están las oportunidades reales de mejora.</div>
+                  <div class="price" data-i18n="priceDiagnosis">R$ 800 – R$ 1.500 <small>· pago único · 7 días</small></div>
+                  <button type="button" class="toggle-details" onclick="toggleDetails(event, this)"><span data-i18n="seeMore">Ver qué incluye</span> <span class="arrow">▾</span></button>
+                  <div class="service-details">
+                    <div class="details-content">
+                      <h5 data-i18n="diagnosisIncludes">Qué incluye este servicio:</h5>
+                      <ul>
+                        <li data-i18n="diagnosisI1">Análisis de tu presencia online actual</li>
+                        <li data-i18n="diagnosisI2">Estudio de 3-5 competidores directos</li>
+                        <li data-i18n="diagnosisI3">Revisión de canales públicos (Google, redes)</li>
+                        <li data-i18n="diagnosisI4">Identificación de oportunidades concretas</li>
+                        <li data-i18n="diagnosisI5">Informe escrito con conclusiones</li>
+                        <li data-i18n="diagnosisI6">Reunión de 1 hora para explicar resultados</li>
+                      </ul>
+                      <div class="details-functions">
+                        <h6 data-i18n="ernFunctions">Funciones de Ernesto en este servicio:</h6>
+                        <div class="function-list">
+                          <div class="fn-item" data-i18n="ernFn1">1. Buscar y seleccionar posibles clientes: revisar canales públicos, registrar necesidad observada.</div>
+                          <div class="fn-item" data-i18n="ernFn2">2. Presentar la agencia y escuchar: preguntar por productos, dificultades, presupuesto y urgencia.</div>
+                          <div class="fn-item" data-i18n="ernFn3">3. Documentar las respuestas antes de proponer una solución.</div>
+                          <div class="fn-item" data-i18n="ernFn4">4. Elaborar diagnóstico con alcance, precio y entregables.</div>
+                          <div class="fn-item" data-i18n="ernFn5">5. Informar ventas y desarrollar alianzas locales.</div>
+                        </div>
+                      </div>
+                      <div class="details-note" data-i18n="diagnosisNote">Recomendado como primer paso antes de cualquier inversión en marketing o web.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </label>
+
+            <label class="service-check" id="svc-estrategia" data-service="estrategia" data-price="2000" data-time="14" data-owner="Ernesto" data-name-es="Estrategia comercial completa" data-name-pt="Estratégia comercial completa" data-name-en="Complete commercial strategy">
+              <input type="checkbox">
+              <div class="check-main">
+                <div class="checkbox-custom"></div>
+                <div class="check-content">
+                  <div class="name"><svg class="service-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-i18n="svcStrategy">Estrategia comercial completa</span></div>
+                  <div class="desc" data-i18n="descStrategy">Un plan claro para captar más clientes: cómo presentarte, qué ofrecer, cómo cerrar ventas y cómo mantener a los que ya tienes. Con guion y pasos concretos.</div>
+                  <div class="price" data-i18n="priceStrategy">R$ 1.500 – R$ 2.800 <small>· pago único · 14 días</small></div>
+                  <button type="button" class="toggle-details" onclick="toggleDetails(event, this)"><span data-i18n="seeMore">Ver qué incluye</span> <span class="arrow">▾</span></button>
+                  <div class="service-details">
+                    <div class="details-content">
+                      <h5 data-i18n="strategyIncludes">Qué incluye este servicio:</h5>
+                      <ul>
+                        <li data-i18n="strategyI1">Definición de tu propuesta de valor</li>
+                        <li data-i18n="strategyI2">Plan de captación de clientes</li>
+                        <li data-i18n="strategyI3">Guion de ventas adaptado a tu negocio</li>
+                        <li data-i18n="strategyI4">Estrategia de precios y ofertas</li>
+                        <li data-i18n="strategyI5">Seguimiento inicial de 30 días</li>
+                        <li data-i18n="strategyI6">Documento completo con pasos a seguir</li>
+                      </ul>
+                      <div class="details-functions">
+                        <h6 data-i18n="ernFunctions">Funciones de Ernesto en este servicio:</h6>
+                        <div class="function-list">
+                          <div class="fn-item" data-i18n="ernFn6">1. Preparar propuestas que se puedan cumplir: alcance, precio, entregables, calendario y pagos.</div>
+                          <div class="fn-item" data-i18n="ernFn7">2. Dar seguimiento y cerrar acuerdos: registrar próxima acción, responder preguntas.</div>
+                          <div class="fn-item" data-i18n="ernFn8">3. Aplicar descuentos dentro de las condiciones acordadas por el equipo.</div>
+                          <div class="fn-item" data-i18n="ernFn9">4. Conservar la aceptación y el contrato correspondiente.</div>
+                          <div class="fn-item" data-i18n="ernFn10">5. Informar ventas y desarrollar alianzas locales.</div>
+                        </div>
+                      </div>
+                      <div class="details-note" data-i18n="strategyNote">Para comercios que ya tienen lo básico y quieren escalar ventas de forma organizada.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </label>
+
+            <label class="service-check" id="svc-acompanhamento" data-service="acompanhamento" data-price="1500" data-time="mensual" data-owner="Ernesto" data-name-es="Acompañamiento comercial mensual" data-name-pt="Acompanhamento comercial mensal" data-name-en="Monthly commercial follow-up">
+              <input type="checkbox">
+              <div class="check-main">
+                <div class="checkbox-custom"></div>
+                <div class="check-content">
+                  <div class="name"><svg class="service-mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="svcFollowup">Acompañamiento comercial mensual</span></div>
+                  <div class="desc" data-i18n="descFollowup">Alguien se encarga de tus clientes, cobros, renovaciones y alianzas locales. Tú te concentras en operar tu negocio; nosotros gestionamos la parte comercial.</div>
+                  <div class="price" data-i18n="priceFollowup">R$ 1.000 – R$ 2.000 <small data-i18n="perMonth">/mes</small></div>
+                  <button type="button" class="toggle-details" onclick="toggleDetails(event, this)"><span data-i18n="seeMore">Ver qué incluye</span> <span class="arrow">▾</span></button>
+                  <div class="service-details">
+                    <div class="details-content">
+                      <h5 data-i18n="followupIncludes">Qué incluye este servicio:</h5>
+                      <ul>
+                        <li data-i18n="followupI1">Seguimiento continuo de clientes activos</li>
+                        <li data-i18n="followupI2">Gestión de cobros y recordatorios</li>
+                        <li data-i18n="followupI3">Renovaciones y ventas adicionales</li>
+                        <li data-i18n="followupI4">Desarrollo de alianzas locales</li>
+                        <li data-i18n="followupI5">Informe semanal de actividad comercial</li>
+                        <li data-i18n="followupI6">Reunión mensual de revisión</li>
+                      </ul>
+                      <div class="details-functions">
+                        <h6 data-i18n="ernFunctions">Funciones de Ernesto en este servicio:</h6>
+                        <div class="function-list">
+                          <div class="fn-item" data-i18n="ernFn11">1. Administrar la relación comercial: seguimiento, entregas y renovaciones.</div>
+                          <div class="fn-item" data-i18n="ernFn12">2. Registrar reclamaciones y derivarlas a Elton o Yoisielis.</div>
+                          <div class="fn-item" data-i18n="ernFn13">3. Controlar cobros y documentación: facturas, importes, vencimientos.</div>
+                          <div class="fn-item" data-i18n="ernFn14">4. Recordar pagos y reunir información para el contador.</div>
+                          <div class="fn-item" data-i18n="ernFn15">5. Informar ventas cada semana: oportunidades, cierres, cobros.</div>
+                          <div class="fn-item" data-i18n="ernFn16">6. Buscar recomendaciones y alianzas locales.</div>
+                        </div>
+                      </div>
+                      <div class="details-note" data-i18n="followupNote">Ideal para negocios que no tienen tiempo o persona dedicada a la gestión comercial.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RESUMEN -->
+      <aside class="summary-panel">
+        <h3 data-i18n="summaryTitle">Tu solución</h3>
+        <div class="subtitle" data-i18n="summarySubtitle">Resumen en tiempo real</div>
+        <div class="summary-items" id="summaryItems">
+          <div class="empty-state" data-i18n="emptyState">Selecciona servicios para comenzar a construir tu paquete</div>
+        </div>
+        <div class="summary-total">
+          <div class="total-label" data-i18n="investLabel">Inversión estimada</div>
+          <div class="total-value" id="totalValue">R$ 0</div>
+          <div class="total-breakdown" id="totalBreakdown" data-i18n="breakdownDefault">Valores Loop Avante · Presupuesto final tras diagnóstico</div>
+        </div>
+        <div class="summary-cta">
+          <a class="btn btn-whatsapp" id="whatsappBtn" href="#" style="opacity:.5;pointer-events:none">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 1.7 2.619 4.14 3.675.58.25 1.032.402 1.384.513.581.184 1.109.158 1.527.096.466-.07 1.43-.585 1.63-1.144.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.49-.3z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.52 5.857L0 24l6.335-1.652A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.94 0-3.79-.51-5.41-1.43l-.39-.23-3.76.98 1-3.66-.25-.39A9.96 9.96 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+            <span data-i18n="whatsappBtn">Solicitar propuesta por WhatsApp</span>
+          </a>
+          <a class="btn btn-secondary" href="#equipo" data-i18n="viewTeam">Ver equipo completo</a>
+        </div>
+      </aside>
+    </div>
   </section>
 
-  <section id="m3">
-    <h2>Método 3 · Caos Estricto sobre F</h2>
-    <div class="metodo-desc">Embedding con retardo sobre la serie de primera (F), búsqueda de vecinos cercanos y predicción por dinámica.</div>
-    <div id="resM3"></div>
+  <!-- EQUIPO -->
+  <section id="equipo">
+    <div class="eyebrow" data-i18n="eyebrowTeam">03 · Equipo</div>
+    <h2 data-i18n="teamTitle">Los tres pilares</h2>
+    <p class="lead" data-i18n="teamLead">Tres socios, tres especialidades, un único ciclo coordinado. Cada tarea tiene un responsable principal identificado. Sin intermediarios.</p>
+
+    <div class="team-illustration">
+      <div class="illust-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00D9A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span data-i18n="illustTech">Elton construye</span></div>
+      <div class="illust-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C6BF5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span data-i18n="illustMarketing">Yoisielis crea</span></div>
+      <div class="illust-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5B942" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg><span data-i18n="illustSales">Ernesto conecta</span></div>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card tech">
+        <div class="avatar-wrap"><div class="avatar-img">EA</div><div class="status-dot" title="Disponible"></div></div>
+        <h4>Elton Ali</h4>
+        <div class="role" data-i18n="eltonRole">Tecnología y Desarrollo</div>
+        <p data-i18n="eltonDesc">Convierte las necesidades del cliente en soluciones digitales que funcionan y pueden mantenerse. Estimación técnica, construcción, pruebas, publicación y soporte.</p>
+        <div class="functions-preview">
+          <h5 data-i18n="eltonMainFunctions">Funciones principales:</h5>
+          <ul>
+            <li data-i18n="eltonMain1">Evaluar y presupuestar trabajo técnico</li>
+            <li data-i18n="eltonMain2">Construir presencia digital</li>
+            <li data-i18n="eltonMain3">Desarrollar tiendas y aplicaciones</li>
+            <li data-i18n="eltonMain4">Revisar calidad antes de publicar</li>
+            <li data-i18n="eltonMain5">Cuidar accesos y respaldos</li>
+            <li data-i18n="eltonMain6">Atender mantenimiento e incidencias</li>
+            <li data-i18n="eltonMain7">Documentar y enseñar el uso</li>
+            <li data-i18n="eltonMain8">Mantener recursos de la agencia</li>
+          </ul>
+        </div>
+        <div class="tools-list">
+          <span class="tool-tag">VS Code</span>
+          <span class="tool-tag">Git</span>
+          <span class="tool-tag">GitHub</span>
+          <span class="tool-tag">WordPress</span>
+          <span class="tool-tag">WooCommerce</span>
+          <span class="tool-tag">PageSpeed</span>
+          <span class="tool-tag">Registro.br</span>
+          <span class="tool-tag">Hostinger</span>
+          <span class="tool-tag">Bitwarden</span>
+          <span class="tool-tag">Trello</span>
+        </div>
+      </div>
+
+      <div class="team-card marketing">
+        <div class="avatar-wrap"><div class="avatar-img">Y</div><div class="status-dot" title="Disponible"></div></div>
+        <h4>Yoisielis</h4>
+        <div class="role" data-i18n="yoiRole">Marketing y Contenidos</div>
+        <p data-i18n="yoiDesc">Define cómo se presenta la oferta, prepara contenido y mide la respuesta del público. Estrategia, identidad visual, publicaciones, videos y campañas.</p>
+        <div class="functions-preview">
+          <h5 data-i18n="yoiMainFunctions">Funciones principales:</h5>
+          <ul>
+            <li data-i18n="yoiMain1">Comprender el negocio y su público</li>
+            <li data-i18n="yoiMain2">Preparar identidad y mensaje</li>
+            <li data-i18n="yoiMain3">Organizar calendario de contenidos</li>
+            <li data-i18n="yoiMain4">Producir y revisar piezas</li>
+            <li data-i18n="yoiMain5">Gestionar publicaciones y perfiles</li>
+            <li data-i18n="yoiMain6">Conducir publicidad contratada</li>
+            <li data-i18n="yoiMain7">Medir y explicar resultados</li>
+            <li data-i18n="yoiMain8">Promocionar Loop Avante</li>
+          </ul>
+        </div>
+        <div class="tools-list">
+          <span class="tool-tag">Canva</span>
+          <span class="tool-tag">Inkscape</span>
+          <span class="tool-tag">CapCut</span>
+          <span class="tool-tag">Meta Business</span>
+          <span class="tool-tag">Meta Ads</span>
+          <span class="tool-tag">DeepL</span>
+          <span class="tool-tag">Trello</span>
+          <span class="tool-tag">Google Drive</span>
+          <span class="tool-tag">Google Sheets</span>
+          <span class="tool-tag">Bitwarden</span>
+        </div>
+      </div>
+
+      <div class="team-card sales">
+        <div class="avatar-wrap"><div class="avatar-img">E</div><div class="status-dot" title="Disponible"></div></div>
+        <h4>Ernesto</h4>
+        <div class="role" data-i18n="ernRole">Comercial y Clientes</div>
+        <p data-i18n="ernDesc">Transforma conversaciones en propuestas y acompaña la relación comercial completa. Captación, diagnóstico, ventas, cobros y renovaciones.</p>
+        <div class="functions-preview">
+          <h5 data-i18n="ernMainFunctions">Funciones principales:</h5>
+          <ul>
+            <li data-i18n="ernMain1">Buscar y seleccionar clientes</li>
+            <li data-i18n="ernMain2">Presentar la agencia y escuchar</li>
+            <li data-i18n="ernMain3">Preparar propuestas viables</li>
+            <li data-i18n="ernMain4">Dar seguimiento y cerrar acuerdos</li>
+            <li data-i18n="ernMain5">Organizar el comienzo del cliente</li>
+            <li data-i18n="ernMain6">Administrar relación comercial</li>
+            <li data-i18n="ernMain7">Controlar cobros y documentación</li>
+            <li data-i18n="ernMain8">Informar ventas y alianzas</li>
+          </ul>
+        </div>
+        <div class="tools-list">
+          <span class="tool-tag">HubSpot CRM</span>
+          <span class="tool-tag">WhatsApp Business</span>
+          <span class="tool-tag">Google Maps</span>
+          <span class="tool-tag">Google Calendar</span>
+          <span class="tool-tag">Google Meet</span>
+          <span class="tool-tag">Google Docs</span>
+          <span class="tool-tag">Google Sheets</span>
+          <span class="tool-tag">DeepL</span>
+          <span class="tool-tag">Trello</span>
+          <span class="tool-tag">Bitwarden</span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section id="m4">
-    <h2>Método 4 · Recurrencia G/H → F</h2>
-    <div class="metodo-desc">Números que han salido en segunda (G) o tercera (H) y que aún no han pasado a primera (F) en ese mismo slot.</div>
-    <div id="resM4"></div>
+  <!-- TRANSPARENCIA -->
+  <section>
+    <div class="eyebrow" data-i18n="eyebrowWhy">04 · Transparencia</div>
+    <h2 data-i18n="whyTitle">¿Por qué Loop Avante?</h2>
+    <p class="lead" data-i18n="whyLead">Cada servicio tiene un responsable identificado y entregables documentados. Sabes quién hace qué, cuánto cuesta y cuándo se entrega.</p>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="label" data-i18n="infoNoInterLabel">Sin intermediarios</div>
+        <div class="value" data-i18n="infoNoInterValue">3 especialistas</div>
+        <p data-i18n="infoNoInterDesc">Trabajas directamente con quien ejecuta el trabajo. Sin agencia intermediaria, sin costes inflados.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="label" data-i18n="infoPriceLabel">Precios transparentes</div>
+        <div class="value" data-i18n="infoPriceValue">Sin sorpresas</div>
+        <p data-i18n="infoPriceDesc">Cada servicio tiene un valor claro antes de comenzar. El presupuesto final se confirma tras el diagnóstico gratuito con Ernesto.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div class="label" data-i18n="infoDelivLabel">Entregables</div>
+        <div class="value" data-i18n="infoDelivValue">Documentados</div>
+        <p data-i18n="infoDelivDesc">Cada proyecto incluye estimación, solución probada, registro de aceptación y guía de uso.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="label" data-i18n="infoSupportLabel">Soporte</div>
+        <div class="value" data-i18n="infoSupportValue">Continuo</div>
+        <p data-i18n="infoSupportDesc">Mantenimiento, incidencias y renovaciones gestionadas por el mismo equipo que construyó tu proyecto.</p>
+      </div>
+    </div>
   </section>
 
-</main>
+  <!-- CTA FINAL -->
+  <section style="text-align:center">
+    <div class="eyebrow" data-i18n="eyebrowStart">Comenzar</div>
+    <h2 data-i18n="startTitle">¿Listo para tu ciclo?</h2>
+    <p class="lead" style="margin:0 auto 32px" data-i18n="startLead">Conversemos sobre tu comercio. Ernesto recibe tu consulta, Elton valida la parte técnica y Yoisielis el trabajo creativo. Un solo ciclo, tres especialistas.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-whatsapp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 1.7 2.619 4.14 3.675.58.25 1.032.402 1.384.513.581.184 1.109.158 1.527.096.466-.07 1.43-.585 1.63-1.144.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.49-.3z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.52 5.857L0 24l6.335-1.652A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.94 0-3.79-.51-5.41-1.43l-.39-.23-3.76.98 1-3.66-.25-.39A9.96 9.96 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg><span data-i18n="ctaErnesto">Hablar con Ernesto →</span></a>
+      <a class="btn btn-gold" data-i18n="ctaDiag">Solicitar diagnóstico gratuito</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="foot-logo">
+    <svg width="24" height="24" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="tg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00D9A3"/><stop offset="50%" stop-color="#7C6BF5"/><stop offset="100%" stop-color="#F5B942"/></linearGradient></defs><path d="M 60 22 Q 100 45, 92 88 Q 60 78, 28 88 Q 20 45, 60 22 Z" stroke="url(#tg3)" stroke-width="5" fill="none" stroke-linejoin="round"/></svg>
+    LOOP AVANTE
+  </div>
+  <div data-i18n="footerLocation">Loop Avante · Curitiba, PR · Brasil</div>
+  <div style="margin-top:8px;font-size:12px;opacity:.7" data-i18n="footerMotto">Tres especialistas. Un ciclo. Tu comercio avante.</div>
+</footer>
 
 <script>
-const RAW = `
-0801|S|G|1230|6|33|32|45
-0801|S|F|1330|5|92|68|71
-0801|S|N|1430|2|76|08|13
-0801|S|G|1900|5|87|87|50
-0801|S|F|2150|3|13|08|80
-0801|S|N|2230|5|55|59|22
-0801|S|G|2330|0|37|42|98
-0802|D|G|1230|2|45|56|69
-0802|D|F|1330|4|44|85|86
-0802|D|N|1430|0|78|59|22
-0802|D|G|1900|2|71|96|44
-0802|D|F|2150|4|72|18|70
-0802|D|N|2230|2|46|93|88
-0802|D|G|2330|8|21|62|65
-0803|L|G|1230|8|49|22|63
-0803|L|F|1330|4|64|46|96
-0803|L|N|1430|5|58|31|21
-0803|L|G|1900|4|73|36|16
-0803|L|F|2150|0|43|38|09
-0803|L|N|2230|8|73|58|06
-0803|L|G|2330|1|23|26|16
-0804|M|G|1230|4|77|57|65
-0804|M|F|1330|5|82|18|16
-0804|M|N|1430|0|70|87|98
-0804|M|G|1900|7|66|75|23
-0804|M|F|2150|6|50|62|28
-0804|M|N|2230|0|91|92|26
-0804|M|G|2330|6|07|47|95
-0805|X|G|1230|3|12|23|93
-0805|X|F|1330|7|76|39|07
-0805|X|N|1430|1|85|70|82
-0805|X|G|1900|0|89|20|83
-0805|X|F|2150|1|52|09|41
-0805|X|N|2230|4|91|85|49
-0805|X|G|2330|3|13|00|23
-0806|J|G|1230|9|36|74|24
-0806|J|F|1330|8|69|29|94
-0806|J|N|1430|3|25|83|91
-0806|J|G|1900|0|30|53|88
-0806|J|F|2150|9|56|10|48
-0806|J|N|2230|4|08|61|48
-0806|J|G|2330|5|59|80|55
-0807|V|G|1230|1|52|32|50
-0807|V|F|1330|3|64|80|05
-0807|V|N|1430|7|32|05|88
-0807|V|G|1900|3|93|46|68
-0807|V|F|2150|0|49|77|66
-0807|V|N|2230|6|38|18|96
-0807|V|G|2330|9|19|32|27
-0808|S|G|1230|9|47|37|40
-0808|S|F|1330|1|57|27|21
-0808|S|N|1430|4|48|53|56
-0808|S|G|1900|9|37|70|37
-0808|S|F|2150|6|43|96|97
-0808|S|N|2230|3|79|98|17
-0808|S|G|2330|3|16|31|08
-0809|D|G|1230|4|11|23|32
-0809|D|F|1330|5|31|99|91
-0809|D|N|1430|8|52|33|73
-0809|D|G|1900|2|71|97|95
-0809|D|F|2150|6|72|24|34
-0809|D|N|2230|2|73|88|89
-0809|D|G|2330|4|68|86|68
-0810|L|G|1230|8|18|64|10
-0810|L|F|1330|7|64|50|97
-0810|L|N|1430|1|91|29|20
-0810|L|G|1900|3|72|21|51
-0810|L|F|2150|7|43|94|75
-0810|L|N|2230|2|54|29|87
-0810|L|G|2330|0|94|92|56
-0811|M|G|1230|9|88|27|65
-0811|M|F|1330|2|75|75|05
-0811|M|N|1430|1|17|99|90
-0811|M|G|1900|8|91|72|52
-0811|M|F|2150|5|39|55|91
-0811|M|N|2230|5|57|06|36
-0811|M|G|2330|7|18|06|05
-0812|X|G|1230|9|51|97|27
-0812|X|F|1330|4|64|85|58
-0812|X|N|1430|0|14|36|89
-0812|X|G|1900|6|15|06|18
-0812|X|F|2150|2|81|56|51
-0812|X|N|2230|0|57|24|58
-0812|X|G|2330|1|43|46|87
-0813|J|G|1230|7|62|79|00
-0813|J|F|1330|6|64|03|84
-0813|J|N|1430|1|28|34|66
-0813|J|G|1900|3|78|88|25
-0813|J|F|2150|3|20|83|35
-0813|J|N|2230|4|93|05|79
-0813|J|G|2330|9|97|83|84
-0814|V|G|1230|0|17|70|00
-0814|V|F|1330|9|02|53|93
-0814|V|N|1430|8|80|28|94
-0814|V|G|1900|5|10|38|59
-0814|V|F|2150|2|55|67|58
-0814|V|N|2230|0|21|41|61
-0814|V|G|2330|1|57|72|60
-0815|S|G|1230|2|33|74|52
-0815|S|F|1330|1|82|13|66
-0815|S|N|1430|5|23|09|74
-0815|S|G|1900|2|84|71|98
-0815|S|F|2150|9|09|59|21
-0815|S|N|2230|2|25|38|36
-0815|S|G|2330|2|92|79|60
-0816|D|G|1230|2|92|30|87
-0816|D|F|1330|4|74|49|14
-0816|D|N|1430|4|85|18|07
-0816|D|G|1900|0|55|66|69
-0816|D|F|2150|1|62|81|33
-0816|D|N|2230|4|29|80|34
-0816|D|G|2330|3|36|90|89
-0817|L|G|1230|7|79|96|50
-0817|L|F|1330|0|22|30|67
-0817|L|N|1430|0|03|83|70
-0817|L|G|1900|6|19|40|61
-0817|L|F|2150|7|66|33|40
-0817|L|N|2230|9|52|52|31
-0817|L|G|2330|3|08|89|30
-0818|M|G|1230|9|51|22|47
-0818|M|F|1330|3|44|92|08
-0818|M|N|1430|5|82|15|13
-0818|M|G|1900|3|66|20|75
-0818|M|F|2150|8|96|43|32
-0818|M|N|2230|4|15|92|56
-0818|M|G|2330|0|03|32|06
-0819|X|G|1230|0|43|77|43
-0819|X|F|1330|6|70|85|24
-0819|X|N|1430|4|03|58|34
-0819|X|G|1900|8|15|29|09
-0819|X|F|2150|1|60|68|14
-0819|X|N|2230|2|90|00|72
-0819|X|G|2330|8|95|96|12
-0820|J|G|1230|6|92|57|11
-0820|J|F|1330|4|52|76|54
-0820|J|N|1430|2|25|17|18
-0820|J|G|1900|1|76|09|54
-0820|J|F|2150|5|18|54|89
-0820|J|N|2230|9|07|26|15
-0820|J|G|2330|8|18|75|60
-0821|V|G|1230|4|16|59|97
-0821|V|F|1330|9|50|92|68
-0821|V|N|1430|9|75|99|53
-0821|V|G|1900|8|85|95|84
-0821|V|F|2150|0|54|16|08
-0821|V|N|2230|2|41|79|40
-0821|V|G|2330|0|84|41|94
-0822|S|G|1230|9|59|16|91
-0822|S|F|1330|3|79|05|02
-0822|S|N|1430|5|58|88|97
-0822|S|G|1900|8|55|32|30
-0822|S|F|2150|6|89|11|37
-0822|S|N|2230|5|71|85|50
-0822|S|G|2330|6|56|64|58
-0823|D|G|1230|1|67|86|38
-0823|D|F|1330|7|60|28|63
-0823|D|N|1430|7|65|95|32
-0823|D|G|1900|3|23|32|52
-0823|D|F|2150|8|44|43|53
-0823|D|N|2230|4|85|01|25
-0823|D|G|2330|2|38|83|49
-0824|L|G|1230|5|22|15|85
-0824|L|F|1330|6|28|98|06
-0824|L|N|1430|8|29|71|93
-0824|L|G|1900|8|98|63|04
-0824|L|F|2150|4|67|02|09
-0824|L|N|2230|6|81|64|42
-0824|L|G|2330|9|09|61|48
-0825|M|G|1230|9|35|65|70
-0825|M|F|1330|7|55|55|82
-0825|M|N|1430|6|82|47|11
-0825|M|G|1900|1|21|03|18
-0825|M|F|2150|2|99|30|95
-0825|M|N|2230|8|63|74|09
-0825|M|G|2330|0|02|01|86
-0826|X|G|1230|2|22|53|51
-0826|X|F|1330|5|39|83|75
-0826|X|N|1430|9|07|69|05
-0826|X|G|1900|0|66|06|35
-0826|X|F|2150|3|29|25|52
-0826|X|N|2230|0|68|37|60
-0826|X|G|2330|5|36|33|28
-0827|J|G|1230|3|97|35|36
-0827|J|F|1330|0|28|83|60
-0827|J|N|1430|0|78|15|40
-0827|J|G|1900|4|94|79|40
-0827|J|F|2150|2|11|17|37
-0827|J|N|2230|7|68|34|75
-0827|J|G|2330|5|98|20|89
-0828|V|G|1230|8|94|32|34
-0828|V|F|1330|4|93|21|60
-0828|V|N|1430|8|43|81|53
-0828|V|G|1900|6|61|41|05
-0828|V|F|2150|6|25|75|29
-0828|V|N|2230|6|48|16|21
-0828|V|G|2330|3|95|51|62
-0829|S|G|1230|6|15|63|91
-0829|S|F|1330|3|71|85|83
-0829|S|N|1430|6|59|35|97
-0829|S|G|1900|4|78|84|81
-0829|S|F|2150|2|04|35|43
-0829|S|N|2230|8|42|62|39
-0829|S|G|2330|2|08|53|24
-0830|D|G|1230|4|20|58|05
-0830|D|F|1330|6|44|48|63
-0830|D|N|1430|1|47|82|39
-0830|D|G|1900|2|23|12|22
-0830|D|F|2150|3|23|04|06
-0830|D|N|2230|0|96|22|45
-0830|D|G|2330|8|62|13|66
-0831|L|G|1230|7|68|12|17
-0831|L|F|1330|4|03|36|89
-0831|L|N|1430|1|15|82|04
-0831|L|G|1900|3|89|22|15
-0831|L|F|2150|0|25|73|95
-0831|L|N|2230|6|64|58|97
-0831|L|G|2330|9|68|85|03
-0901|M|G|1230|9|79|45|98
-0901|M|F|1330|6|30|97|69
-0901|M|N|1430|6|09|26|18
-0901|M|G|1900|2|89|24|57
-0901|M|F|2150|4|09|25|11
-0901|M|N|2230|7|48|56|16
-0901|M|G|2330|4|37|84|43
-0902|X|G|1230|5|63|03|31
-0902|X|F|1330|3|40|10|95
-0902|X|N|1430|9|13|16|14
-0902|X|G|1900|0|87|16|77
-0902|X|F|2150|2|36|24|93
-0902|X|N|2230|4|68|12|93
-0902|X|G|2330|3|18|55|91
-0903|J|G|1230|2|15|19|35
-0903|J|F|1330|3|66|18|83
-0903|J|N|1430|3|94|43|68
-0903|J|G|1900|6|72|02|41
-0903|J|F|2150|7|78|57|06
-0903|J|N|2230|1|16|60|00
-0903|J|G|2330|9|02|65|09
-0904|V|G|1230|3|72|93|08
-0904|V|F|1330|3|09|94|15
-0904|V|N|1430|8|86|56|01
-0904|V|G|1900|4|76|94|92
-0904|V|F|2150|9|59|23|71
-0904|V|N|2230|6|30|47|62
-0904|V|G|2330|4|72|26|78
-0905|S|G|1230|3|23|62|23
-0905|S|F|1330|9|11|99|34
-0905|S|N|1430|4|38|13|49
-0905|S|G|1900|5|77|44|42
-0905|S|F|2150|2|92|52|60
-0905|S|N|2230|0|86|81|71
-0905|S|G|2330|6|83|01|93
-0906|D|G|1230|5|05|10|61
-0906|D|F|1330|1|19|61|32
-0906|D|N|1430|0|77|13|58
-0906|D|G|1900|6|65|47|90
-0906|D|F|2150|2|98|06|81
-0906|D|N|2230|0|90|24|14
-0906|D|G|2330|7|83|68|46
-0907|L|G|1230|2|98|83|40
-0907|L|F|1330|2|39|37|18
-0907|L|N|1430|3|43|44|44
-0907|L|G|1900|1|69|90|63
-0907|L|F|2150|8|25|31|92
-0907|L|N|2230|6|82|72|29
-0907|L|G|2330|0|30|52|93
-0908|M|G|1230|7|18|76|63
-0908|M|F|1330|3|65|38|19
-0908|M|N|1430|6|55|98|72
-0908|M|G|1900|8|50|34|16
-0908|M|F|2150|9|95|31|76
-0908|M|N|2230|1|04|76|25
-0908|M|G|2330|5|03|48|65
-0909|X|G|1230|6|37|73|85
-0909|X|F|1330|7|40|91|82
-0909|X|N|1430|3|10|19|59
-0909|X|G|1900|4|81|40|86
-0909|X|F|2150|1|66|26|84
-0909|X|N|2230|0|15|98|49
-0909|X|G|2330|8|58|25|51
-0910|J|G|1230|4|13|50|71
-0910|J|F|1330|0|89|25|52
-0910|J|N|1430|1|16|56|89
-0910|J|G|1900|8|04|81|84
-0910|J|F|2150|3|69|13|12
-0910|J|N|2230|0|37|56|60
-0910|J|G|2330|0|10|46|58
-0911|V|G|1230|6|76|44|53
-0911|V|F|1330|3|81|61|45
-0911|V|N|1430|6|55|80|02
-0911|V|G|1900|8|51|75|50
-0911|V|F|2150|3|67|51|96
-0911|V|N|2230|9|91|99|14
-0911|V|G|2330|0|56|20|06
-0912|S|G|1230|3|46|30|82
-0912|S|F|1330|2|79|66|07
-0912|S|N|1430|0|97|14|60
-0912|S|G|1900|2|93|04|49
-0912|S|F|2150|9|18|62|45
-0912|S|N|2230|0|15|84|23
-0912|S|G|2330|1|27|98|48
-0913|D|G|1230|6|48|35|74
-0913|D|F|1330|5|38|45|80
-0913|D|N|1430|3|40|72|70
-0913|D|G|1900|3|32|65|52
-0913|D|F|2150|2|21|89|14
-0913|D|N|2230|5|53|32|38
-0913|D|G|2330|0|10|05|60
-0914|L|G|1230|8|67|76|73
-0914|L|F|1330|7|53|22|17
-0914|L|N|1430|6|97|94|94
-0914|L|G|1900|8|98|09|56
-0914|L|F|2150|2|00|89|88
-0914|L|N|2230|5|24|58|35
-0914|L|G|2330|6|47|83|10
-0915|M|G|1230|9|08|47|13
-0915|M|F|1330|0|02|07|85
-0915|M|N|1430|9|65|42|84
-0915|M|G|1900|1|02|18|77
-0915|M|F|2150|4|05|68|68
-0915|M|N|2230|2|73|68|58
-0915|M|G|2330|1|11|09|64
-0916|X|G|1230|1|95|47|17
-0916|X|F|1330|7|19|99|95
-0916|X|N|1430|2|58|54|73
-0916|X|G|1900|1|44|97|00
-0916|X|F|2150|8|67|78|08
-0916|X|N|2230|7|30|17|75
-0916|X|G|2330|0|88|77|81
-0917|J|G|1230|7|02|27|96
-0917|J|F|1330|8|22|99|91
-0917|J|N|1430|7|22|55|69
-0917|J|G|1900|8|10|28|24
-0917|J|F|2150|3|00|89|43
-0917|J|N|2230|1|97|59|69
-0917|J|G|2330|5|85|11|97
-0918|V|G|1230|4|86|79|31
-0918|V|F|1330|4|66|14|72
-0918|V|N|1430|7|63|78|66
-0918|V|G|1900|2|40|04|01
-0918|V|F|2150|8|68|47|04
-0918|V|N|2230|3|09|31|47
-0918|V|G|2330|6|67|29|31
-0919|S|G|1230|8|10|64|44
-0919|S|F|1330|6|33|93|31
-0919|S|N|1430|9|26|74|86
-0919|S|G|1900|3|38|38|06
-0919|S|F|2150|6|09|89|36
-0919|S|N|2230|9|80|84|88
-0919|S|G|2330|2|80|53|62
-0920|D|G|1230|7|97|29|34
-0920|D|F|1330|9|25|77|19
-0920|D|N|1430|9|36|10|35
-0920|D|G|1900|8|58|62|42
-0920|D|F|2150|6|17|88|22
-0920|D|N|2230|6|07|44|07
-0920|D|G|2330|4|73|42|33
-0921|L|G|1230|8|63|99|62
-0921|L|F|1330|9|58|14|61
-0921|L|N|1430|5|62|17|09
-0921|L|G|1900|5|10|48|34
-0921|L|F|2150|5|50|31|08
-0921|L|N|2230|0|46|43|06
-0921|L|G|2330|5|79|26|91
-0922|M|G|1230|7|01|21|38
-0922|M|F|1330|9|64|28|55
-0922|M|N|1430|7|64|84|01
-0922|M|G|1900|6|20|15|57
-0922|M|F|2150|7|02|26|82
-0922|M|N|2230|9|56|11|74
-0922|M|G|2330|1|89|35|11
-0923|X|G|1230|9|35|75|72
-0923|X|F|1330|5|70|02|58
-0923|X|N|1430|2|01|72|04
-0923|X|G|1900|0|02|64|97
-0923|X|F|2150|0|03|29|79
-0923|X|N|2230|3|51|03|54
-0923|X|G|2330|5|97|01|66
-0924|J|G|1230|2|79|96|68
-0924|J|F|1330|6|59|18|02
-0924|J|N|1430|0|39|01|41
-0924|J|G|1900|2|97|46|68
-0924|J|F|2150|6|63|68|88
-0924|J|N|2230|6|30|29|69
-0924|J|G|2330|0|19|98|12
-0925|V|G|1230|7|97|04|54
-0925|V|F|1330|5|28|66|28
-0925|V|N|1430|8|98|79|66
-0925|V|G|1900|9|18|61|78
-0925|V|F|2150|5|06|85|90
-0925|V|N|2230|3|58|95|41
-0925|V|G|2330|3|78|63|64
-0926|S|G|1230|1|40|48|23
-0926|S|F|1330|6|29|69|20
-0926|S|N|1430|5|03|99|61
-0926|S|G|1900|6|15|36|65
-0926|S|F|2150|9|61|36|65
-0926|S|N|2230|0|43|18|04
-0926|S|G|2330|4|55|22|57
-0927|D|G|1230|1|18|68|23
-0927|D|F|1330|2|02|92|75
-0927|D|N|1430|9|80|90|75
-0927|D|G|1900|0|81|98|47
-0927|D|F|2150|1|47|91|86
-0927|D|N|2230|7|82|96|49
-0927|D|G|2330|6|63|15|47
-0928|L|G|1230|6|42|73|24
-0928|L|F|1330|7|88|91|68
-0928|L|N|1430|6|13|91|41
-0928|L|G|1900|6|70|27|03
-0928|L|F|2150|1|76|03|99
-0928|L|N|2230|4|73|48|07
-0928|L|G|2330|2|94|37|70
-0929|M|G|1230|0|88|43|75
-0929|M|F|1330|0|68|16|37
-0929|M|N|1430|9|12|38|36
-0929|M|G|1900|7|63|78|91
-0929|M|F|2150|4|19|37|56
-0929|M|N|2230|2|19|67|17
-0929|M|G|2330|3|27|49|03
-0930|X|G|1230|8|97|60|26
-0930|X|F|1330|6|74|95|27
-0930|X|N|1430|7|29|28|78
-0930|X|G|1900|6|56|37|33
-0930|X|F|2150|4|24|14|43
-0930|X|N|2230|2|25|97|06
-0930|X|G|2330|6|39|84|55
-1001|J|G|1230|1|64|40|69
-1001|J|F|1330|3|88|53|62
-1001|J|N|1430|7|00|34|65
-1001|J|G|1900|3|62|01|82
-1001|J|F|2150|3|28|15|57
-1001|J|N|2230|6|46|78|15
-1001|J|G|2330|2|74|77|75
-1002|V|G|1230|6|71|24|30
-1002|V|F|1330|6|06|92|52
-1002|V|N|1430|0|21|05|53
-1002|V|G|1900|9|36|59|84
-1002|V|F|2150|6|53|56|91
-1002|V|N|2230|8|56|80|50
-1002|V|G|2330|7|00|65|08
-1003|S|G|1230|5|13|13|74
-1003|S|F|1330|2|85|83|23
-1003|S|N|1430|4|77|21|02
-1003|S|G|1900|5|79|03|67
-1003|S|F|2150|2|90|50|00
-1003|S|N|2230|8|57|06|16
-1003|S|G|2330|8|98|65|79
-1004|D|G|1230|4|63|89|05
-1004|D|F|1330|1|24|78|11
-1004|D|N|1430|0|94|20|99
-1004|D|G|1900|8|65|95|87
-1004|D|F|2150|9|02|72|83
-1004|D|N|2230|9|91|53|45
-1004|D|G|2330|6|08|68|38
-1005|L|G|1230|6|33|14|43
-1005|L|F|1330|6|54|14|65
-1005|L|N|1430|1|82|34|34
-1005|L|G|1900|9|44|25|89
-1005|L|F|2150|8|98|95|17
-1005|L|N|2230|5|46|95|94
-1005|L|G|2330|7|98|18|71
-1006|M|G|1230|2|40|53|60
-1006|M|F|1330|2|38|87|22
-1006|M|N|1430|0|28|74|22
-1006|M|G|1900|2|55|13|46
-1006|M|F|2150|5|95|71|17
-1006|M|N|2230|8|86|68|14
-1006|M|G|2330|2|67|44|14
-1007|X|G|1230|8|47|12|51
-1007|X|F|1330|0|46|05|60
-1007|X|N|1430|2|41|17|82
-1007|X|G|1900|5|72|93|71
-1007|X|F|2150|3|30|93|97
-1007|X|N|2230|3|61|19|15
-1007|X|G|2330|8|64|60|29
-1008|J|G|1230|5|02|27|04
-1008|J|F|1330|4|89|19|63
-1008|J|N|1430|5|49|98|74
-1008|J|G|1900|5|17|04|42
-1008|J|F|2150|5|15|28|84
-1008|J|N|2230|7|94|48|59
-1008|J|G|2330|4|57|71|91
-1009|V|G|1230|0|92|06|93
-1009|V|F|1330|1|74|20|33
-1009|V|N|1430|1|33|62|79
-1009|V|G|1900|6|18|22|71
-1009|V|F|2150|0|97|11|97
-1009|V|N|2230|7|50|86|00
-1009|V|G|2330|5|53|86|00
-1010|S|G|1230|5|32|53|93
-1010|S|F|1330|7|44|35|47
-1010|S|N|1430|5|06|62|64
-1010|S|G|1900|7|86|17|36
-1010|S|F|2150|1|52|37|53
-1010|S|N|2230|9|23|83|44
-1010|S|G|2330|9|38|40|66
-1011|D|G|1230|1|23|29|28
-1011|D|F|1330|5|16|53|29
-1011|D|N|1430|1|45|73|78
-1011|D|G|1900|6|47|82|46
-1011|D|F|2150|6|48|77|97
-1011|D|N|2230|3|21|73|19
-1011|D|G|2330|7|62|55|48
-1012|L|G|1230|6|43|37|16
-1012|L|F|1330|5|08|11|84
-1012|L|N|1430|0|57|40|58
-1012|L|G|1900|5|67|59|27
-1012|L|F|2150|5|98|24|41
-1012|L|N|2230|8|38|33|61
-1012|L|G|2330|7|42|23|52
-1013|M|G|1230|1|14|68|30
-1013|M|F|1330|2|68|95|04
-`.trim();
-
-const DIA={L:'Lunes',M:'Martes',X:'Miércoles',J:'Jueves',V:'Viernes',S:'Sábado',D:'Domingo'};
-const LOT={G:'GEORGIA',F:'FLORIDA',N:'NEW YORK'};
-const HORA={1230:'12:30:00',1330:'13:30:00',1430:'14:30:00',1900:'19:00:00',2150:'21:50:00',2230:'22:30:00',2330:'23:30:00'};
-
-function parseRaw(raw){
-  return raw.split('\n').filter(l=>l.trim()).map(l=>{
-    const p=l.split('|');
-    return {
-      fecha:'2026-'+p[0].slice(0,2)+'-'+p[0].slice(2,4),
-      dia:DIA[p[1]]||p[1],
-      loteria:LOT[p[2]]||p[2],
-      hora:HORA[p[3]]||p[3],
-      e:String(p[4]).padStart(1,'0'),
-      f:String(p[5]).padStart(2,'0'),
-      g:String(p[6]).padStart(2,'0'),
-      h:String(p[7]).padStart(2,'0')
-    };
-  });
+// ============================================
+// FUNCIONES INTERACTIVAS
+// ============================================
+function toggleDetails(event, btn) {
+  event.preventDefault();
+  event.stopPropagation();
+  const details = btn.nextElementSibling;
+  details.classList.toggle('open');
+  btn.classList.toggle('open');
 }
 
-const LS_KEY='visionLote2026_v4';
-
-function getData(){
-  const s=localStorage.getItem(LS_KEY);
-  if(!s){
-    const d=parseRaw(RAW);
-    localStorage.setItem(LS_KEY,JSON.stringify(d));
-    return d;
+function scrollToService(serviceKey) {
+  const el = document.getElementById('svc-' + serviceKey);
+  if (el) {
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+    setTimeout(() => {
+      el.style.boxShadow = '0 0 0 3px var(--emerald)';
+      setTimeout(() => el.style.boxShadow = '', 1500);
+    }, 500);
   }
-  try{ return JSON.parse(s); }catch(e){ return parseRaw(RAW); }
-}
-function saveData(d){ localStorage.setItem(LS_KEY,JSON.stringify(d)); }
-
-(function(){
-  const d=new Date();
-  const dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-  const meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-  document.getElementById('fechaActual').textContent=
-    dias[d.getDay()]+', '+d.getDate()+' de '+meses[d.getMonth()]+' de '+d.getFullYear();
-})();
-function actualizarReloj(){
-  const d=new Date();
-  document.getElementById('reloj').textContent=
-    String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');
-}
-actualizarReloj(); setInterval(actualizarReloj,1000);
-
-function ir(id,btn){
-  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  if(btn) btn.classList.add('active');
-  if(id==='historial') renderHistorial();
-  if(id==='m1') renderMetodo1();
-  if(id==='m2') renderMetodo2();
-  if(id==='m3') renderMetodo3();
-  if(id==='m4') renderMetodo4();
-}
-function refrescarVistaActual(){
-  const a=document.querySelector('section.active'); if(!a) return;
-  if(a.id==='historial') renderHistorial();
-  if(a.id==='m1') renderMetodo1();
-  if(a.id==='m2') renderMetodo2();
-  if(a.id==='m3') renderMetodo3();
-  if(a.id==='m4') renderMetodo4();
 }
 
-function renderHistorial(){
-  const data=getData();
-  const fL=document.getElementById('fLoteria').value;
-  const fF=document.getElementById('fFecha').value;
-  const tb=document.querySelector('#tablaHistorial tbody');
-  tb.innerHTML='';
-  const filtradas=data
-    .filter(r=>(!fL||r.loteria===fL)&&(!fF||r.fecha===fF))
-    .sort((a,b)=> a.fecha===b.fecha ? b.hora.localeCompare(a.hora) : b.fecha.localeCompare(a.fecha));
-  if(!filtradas.length){
-    tb.innerHTML='<tr><td colspan="9" style="padding:20px;opacity:.6;">Sin datos.</td></tr>'; return;
+function suggestServices(serviceKeys) {
+  document.querySelectorAll('.service-check').forEach(c => {
+    c.classList.remove('checked');
+    c.querySelector('input').checked = false;
+  });
+  serviceKeys.forEach(key => {
+    const check = document.querySelector(`.service-check[data-service="${key}"]`);
+    if (check) {
+      check.classList.add('checked');
+      check.querySelector('input').checked = true;
+    }
+  });
+  updateSummary();
+  document.getElementById('configurador').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// NUEVA FUNCIÓN: "Más..." abre WhatsApp con mensaje genérico
+function openMoreHelp() {
+  const t = translations[currentLang];
+  const message = encodeURIComponent(t.moreMessage);
+  window.open(`https://wa.me/5541999999999?text=${message}`, '_blank');
+}
+
+// ============================================
+// SISTEMA DE TRADUCCIÓN
+// ============================================
+const translations = {
+  es: {
+    tagline: '"Tres especialistas. Un ciclo."',
+    mottoStrong: 'Excelencia técnica, creatividad estratégica y compromiso comercial en cada entrega.',
+    mottoText: 'Calidad senior sin intermediarios. Construimos tu solución digital con transparencia total.',
+    ctaBuild: 'Ver nuestros servicios →',
+    ctaTeam: 'Conocer al equipo',
+    eyebrowOverview: '01 · Nuestros servicios',
+    overviewTitle: '11 servicios. 3 especialistas. 1 ciclo.',
+    overviewLead: 'Vista general de todo lo que Loop Avante puede hacer por tu comercio. Haz clic en cualquier servicio para ir directamente al constructor.',
+    ovLanding: 'Página única optimizada para conversión.',
+    ovSite: 'Múltiples páginas, blog y SEO.',
+    ovEcommerce: 'Tienda online con pagos y envíos.',
+    ovMaintenance: 'Respaldos, actualizaciones y soporte.',
+    ovSocial: '12 publicaciones/mes + informe.',
+    ovIdentity: 'Logo, colores, tipografías y manual.',
+    ovTraffic: 'Meta Ads en Facebook e Instagram.',
+    ovVideo: 'Grabación, edición y subtítulos.',
+    ovDiagnosis: 'Análisis de tu comercio y competencia.',
+    ovStrategy: 'Plan de captación y guion de ventas.',
+    ovFollowup: 'Clientes, cobros y alianzas.',
+    eyebrowServices: '02 · Constructor de Soluciones',
+    configTitle: 'Construye tu paquete a medida',
+    configLead: 'Selecciona los servicios que necesitas. El precio, el tiempo estimado y el especialista responsable se actualizan en tiempo real. Sin sorpresas, sin letra pequeña.',
+    guideTitle: '¿No sabes qué necesitas?',
+    guideLead: 'Identifica tu situación y te sugerimos los servicios más adecuados. Si tu caso es diferente, usa la última opción.',
+    guide1Title: '"No tengo presencia online"',
+    guide1Desc: 'Mi comercio no aparece en Google ni tiene redes sociales.',
+    guide1Suggest: '→ Landing + Identidad visual',
+    guide2Title: '"Tengo clientes pero quiero más"',
+    guide2Desc: 'Ya vendo, pero necesito atraer más clientes de forma constante.',
+    guide2Suggest: '→ Redes sociales + Tráfico pago',
+    guide3Title: '"Quiero vender online"',
+    guide3Desc: 'Mis productos deben poder comprarse por internet, 24/7.',
+    guide3Suggest: '→ E-commerce + Mantenimiento',
+    guide4Title: '"No sé qué está fallando"',
+    guide4Desc: 'Siento que algo no funciona en mi negocio pero no sé qué es.',
+    guide4Suggest: '→ Diagnóstico + Estrategia comercial',
+    guide5Title: '"Mi imagen se ve amateur"',
+    guide5Desc: 'Mi logo, colores y publicaciones no transmiten profesionalismo.',
+    guide5Suggest: '→ Identidad visual + Redes sociales',
+    guide6Title: '"Quiero aparecer en Google Maps"',
+    guide6Desc: 'Los clientes de mi zona deben encontrarme fácilmente.',
+    guide6Suggest: '→ Sitio institucional + Tráfico pago',
+    guide7Title: '"Quiero videos profesionales"',
+    guide7Desc: 'Necesito Reels y videos que realmente generen interacción.',
+    guide7Suggest: '→ Videos / Reels + Redes sociales',
+    guide8Title: '"Quiero que alguien lo gestione todo"',
+    guide8Desc: 'No tengo tiempo. Necesito un equipo que se encargue de todo.',
+    guide8Suggest: '→ Acompañamiento + Redes + Mantenimiento',
+    guide9Title: '¿Tu caso es diferente?',
+    guide9Desc: 'Cuéntanos qué necesitas y te armamos un paquete a medida con los 3 especialistas.',
+    guide9Suggest: '→ Hablar directamente con Ernesto',
+    moreMessage: 'Hola Loop Avante, mi caso es diferente a las opciones del sitio. Me gustaría conversar directamente con Ernesto para que me arme un paquete a medida.',
+    techTitle: 'Tecnología y Desarrollo',
+    techOwner: 'Responsable: Elton Ali',
+    svcLanding: 'Landing Page profesional',
+    descLanding: 'Una sola página enfocada en convertir visitantes en clientes. Ideal para presentar tu negocio, recibir consultas por WhatsApp y aparecer en Google.',
+    priceLanding: 'R$ 1.500 – R$ 3.000 <small>· pago único · 7-14 días</small>',
+    svcSite: 'Sitio institucional completo',
+    descSite: 'Varias páginas con información completa de tu negocio: quiénes somos, servicios, blog y contacto. Para comercios que quieren transmitir seriedad y confianza.',
+    priceSite: 'R$ 3.500 – R$ 8.000 <small>· pago único · 21-45 días</small>',
+    svcEcommerce: 'Tienda online (E-commerce)',
+    descEcommerce: 'Vende tus productos por internet las 24 horas. Pagos seguros, gestión de inventario y envíos configurados. Tu comercio abierto incluso cuando tú descansas.',
+    priceEcommerce: 'R$ 8.000 – R$ 15.000 <small>· pago único · 45-90 días</small>',
+    svcMaintenance: 'Mantenimiento técnico mensual',
+    descMaintenance: 'Tu sitio siempre funcionando. Respaldos, actualizaciones, corrección de errores y soporte continuo. Para que no tengas que preocuparte por lo técnico.',
+    priceMaintenance: 'R$ 400 – R$ 900 <small>/mes</small>',
+    marketingTitle: 'Marketing y Contenidos',
+    marketingOwner: 'Responsable: Yoisielis',
+    svcSocial: 'Gestión de redes sociales',
+    descSocial: 'Tu comercio presente en Instagram y Facebook con contenido profesional cada semana. Nosotros creamos, diseñamos y publicamos. Tú solo apruebas.',
+    priceSocial: 'R$ 1.200 – R$ 2.500 <small>/mes</small>',
+    svcIdentity: 'Identidad visual y marca',
+    descIdentity: 'Un logotipo profesional, colores que representan tu negocio y una imagen coherente en todos lados. Para dejar de parecer improvisado y transmitir confianza.',
+    priceIdentity: 'R$ 1.800 – R$ 3.500 <small>· pago único · 14-21 días</small>',
+    svcTraffic: 'Tráfico pago (Meta Ads)',
+    descTraffic: 'Anuncios pagados en Facebook e Instagram para llegar a clientes específicos de tu zona. Resultados medibles desde el primer día. La inversión publicitaria se paga aparte.',
+    priceTraffic: 'R$ 800 – R$ 2.000 <small>/mes (honorarios)</small>',
+    svcVideo: 'Video institucional / Reels',
+    descVideo: 'Videos profesionales para presentar tu negocio o productos. Grabación, edición, subtítulos y formato optimizado para redes sociales. Lo que más engagement genera hoy.',
+    priceVideo: 'R$ 900 – R$ 2.200 <small>· por video · 7-14 días</small>',
+    salesTitle: 'Comercial y Clientes',
+    salesOwner: 'Responsable: Ernesto',
+    svcDiagnosis: 'Diagnóstico comercial',
+    descDiagnosis: 'Analizamos tu comercio, tu competencia y tus canales públicos. Te decimos qué está funcionando, qué no, y dónde están las oportunidades reales de mejora.',
+    priceDiagnosis: 'R$ 800 – R$ 1.500 <small>· pago único · 7 días</small>',
+    svcStrategy: 'Estrategia comercial completa',
+    descStrategy: 'Un plan claro para captar más clientes: cómo presentarte, qué ofrecer, cómo cerrar ventas y cómo mantener a los que ya tienes. Con guion y pasos concretos.',
+    priceStrategy: 'R$ 1.500 – R$ 2.800 <small>· pago único · 14 días</small>',
+    svcFollowup: 'Acompañamiento comercial mensual',
+    descFollowup: 'Alguien se encarga de tus clientes, cobros, renovaciones y alianzas locales. Tú te concentras en operar tu negocio; nosotros gestionamos la parte comercial.',
+    priceFollowup: 'R$ 1.000 – R$ 2.000 <small>/mes</small>',
+    seeMore: 'Ver qué incluye',
+    landingIncludes: 'Qué incluye este servicio:',
+    landingI1: 'Diseño adaptado a móviles y computadoras',
+    landingI2: 'Formulario de contacto y botón directo a WhatsApp',
+    landingI3: 'Configuración de dominio (.com.br) y alojamiento',
+    landingI4: 'Correo profesional (tu@tunegocio.com.br)',
+    landingI5: 'Optimización básica para Google (SEO)',
+    landingI6: 'Pruebas en computadora y teléfono antes de publicar',
+    landingNote: 'Ideal para: comercios que empiezan, servicios profesionales, eventos o productos únicos.',
+    siteIncludes: 'Qué incluye este servicio:',
+    siteI1: 'Hasta 8 páginas (inicio, servicios, nosotros, contacto, etc.)',
+    siteI2: 'Blog integrado para publicar artículos',
+    siteI3: 'SEO técnico avanzado para aparecer mejor en Google',
+    siteI4: 'Dominio, alojamiento y correo profesional configurados',
+    siteI5: 'Panel para que tú mismo edites textos y fotos',
+    siteI6: 'Guía de uso y formación básica incluida',
+    siteNote: 'Ideal para: empresas establecidas, consultorios, estudios profesionales, restaurantes.',
+    ecommerceIncludes: 'Qué incluye este servicio:',
+    ecommerceI1: 'Catálogo de productos con fotos, precios y descripciones',
+    ecommerceI2: 'Integración con pasarelas de pago (Pix, tarjeta, boleto)',
+    ecommerceI3: 'Cálculo automático de envíos por CEP',
+    ecommerceI4: 'Panel para gestionar pedidos, stock y clientes',
+    ecommerceI5: 'Pruebas completas de compra antes de lanzar',
+    ecommerceI6: 'Formación para que gestiones tu tienda de forma autónoma',
+    ecommerceNote: 'Ideal para: tiendas de ropa, alimentación, artesanía, productos especializados.',
+    maintenanceIncludes: 'Qué incluye este servicio:',
+    maintenanceI1: 'Respaldos automáticos semanales',
+    maintenanceI2: 'Actualizaciones de seguridad del sistema',
+    maintenanceI3: 'Corrección de errores y fallos técnicos',
+    maintenanceI4: 'Monitoreo de disponibilidad 24/7',
+    maintenanceI5: 'Pequeños ajustes de contenido incluidos',
+    maintenanceI6: 'Informe mensual de estado',
+    maintenanceNote: 'Recomendado para cualquier sitio o tienda online que ya esté funcionando.',
+    socialIncludes: 'Qué incluye este servicio:',
+    socialI1: '12 publicaciones profesionales al mes (3 por semana)',
+    socialI2: 'Calendario editorial mensual aprobado contigo',
+    socialI3: 'Diseño gráfico de cada pieza',
+    socialI4: 'Textos persuasivos en portugués',
+    socialI5: 'Programación y publicación automática',
+    socialI6: 'Informe mensual con resultados y recomendaciones',
+    socialNote: 'Ideal para: comercios que quieren crecer en redes sin dedicar tiempo a crear contenido.',
+    identityIncludes: 'Qué incluye este servicio:',
+    identityI1: 'Logotipo principal y versiones alternativas',
+    identityI2: 'Paleta de colores de marca',
+    identityI3: 'Tipografías recomendadas',
+    identityI4: 'Tono de voz y estilo de comunicación',
+    identityI5: 'Manual básico de uso de marca',
+    identityI6: 'Archivos editables en todos los formatos',
+    identityNote: 'Imprescindible antes de cualquier otro servicio de marketing o web.',
+    trafficIncludes: 'Qué incluye este servicio:',
+    trafficI1: 'Estrategia de campañas según tus objetivos',
+    trafficI2: 'Creación de los anuncios (imagen + texto)',
+    trafficI3: 'Segmentación por zona, edad e intereses',
+    trafficI4: 'Optimización semanal de las campañas',
+    trafficI5: 'Informe mensual de resultados',
+    trafficI6: 'Tú apruebas el presupuesto publicitario',
+    trafficNote: 'Recomendado cuando ya tienes una base mínima (web o redes) donde enviar a los clientes.',
+    videoIncludes: 'Qué incluye este servicio:',
+    videoI1: 'Guion y planificación del video',
+    videoI2: 'Grabación con equipo básico (luz + micrófono)',
+    videoI3: 'Edición profesional con cortes dinámicos',
+    videoI4: 'Subtítulos integrados',
+    videoI5: 'Formatos adaptados (Reels, Stories, Feed)',
+    videoI6: 'Entrega en alta calidad lista para publicar',
+    videoNote: 'Los videos en Reels generan hasta 5 veces más interacción que las imágenes estáticas.',
+    diagnosisIncludes: 'Qué incluye este servicio:',
+    diagnosisI1: 'Análisis de tu presencia online actual',
+    diagnosisI2: 'Estudio de 3-5 competidores directos',
+    diagnosisI3: 'Revisión de canales públicos (Google, redes)',
+    diagnosisI4: 'Identificación de oportunidades concretas',
+    diagnosisI5: 'Informe escrito con conclusiones',
+    diagnosisI6: 'Reunión de 1 hora para explicar resultados',
+    diagnosisNote: 'Recomendado como primer paso antes de cualquier inversión en marketing o web.',
+    strategyIncludes: 'Qué incluye este servicio:',
+    strategyI1: 'Definición de tu propuesta de valor',
+    strategyI2: 'Plan de captación de clientes',
+    strategyI3: 'Guion de ventas adaptado a tu negocio',
+    strategyI4: 'Estrategia de precios y ofertas',
+    strategyI5: 'Seguimiento inicial de 30 días',
+    strategyI6: 'Documento completo con pasos a seguir',
+    strategyNote: 'Para comercios que ya tienen lo básico y quieren escalar ventas de forma organizada.',
+    followupIncludes: 'Qué incluye este servicio:',
+    followupI1: 'Seguimiento continuo de clientes activos',
+    followupI2: 'Gestión de cobros y recordatorios',
+    followupI3: 'Renovaciones y ventas adicionales',
+    followupI4: 'Desarrollo de alianzas locales',
+    followupI5: 'Informe semanal de actividad comercial',
+    followupI6: 'Reunión mensual de revisión',
+    followupNote: 'Ideal para negocios que no tienen tiempo o persona dedicada a la gestión comercial.',
+    eltonFunctions: 'Funciones de Elton en este proyecto:',
+    eltonFn1: '1. Evaluar y presupuestar el trabajo técnico: horas, dependencias, materiales y plazo.',
+    eltonFn2: '2. Construir la página: adaptar a móviles, formularios, enlaces a WhatsApp.',
+    eltonFn3: '3. Configurar dominio, alojamiento, correo y conexión segura.',
+    eltonFn4: '4. Revisar calidad antes de publicar: enlaces, formularios, recorrido del usuario.',
+    eltonFn5: '5. Cuidar accesos y respaldos: inventario de cuentas, autenticación adicional.',
+    eltonFn6: '6. Documentar y enseñar el uso: guía breve, accesos acordados, formación.',
+    eltonFn7: '2. Construir la presencia digital con WordPress: páginas, blog, SEO técnico.',
+    eltonFn8: '3. Configurar dominio, alojamiento, correo y conexión segura.',
+    eltonFn9: '1. Configurar tienda sobre WooCommerce o plataforma similar.',
+    eltonFn10: '2. Probar pagos, entregas y confirmaciones antes de publicar.',
+    eltonFn11: '3. Dividir la solución en fases con aceptación definida.',
+    eltonFn12: '1. Atender mantenimiento e incidencias: revisar solicitudes, estimar prioridad y resolver.',
+    eltonFn13: '3. Registrar qué se hizo y cuánto tiempo consumió.',
+    eltonFn14: '4. Comunicar a Ernesto las ampliaciones de alcance y los plazos.',
+    eltonFn15: '5. Cada mes comprobar respaldos, accesos y renovaciones.',
+    yoiFunctions: 'Funciones de Yoisielis en este servicio:',
+    yoiFn1: '1. Comprender el negocio y su público: productos, compradores, diferencias comerciales.',
+    yoiFn2: '2. Preparar la identidad y el mensaje: tono, colores, tipografías.',
+    yoiFn3: '3. Organizar el calendario de contenidos: temas, formatos, canales y fechas.',
+    yoiFn4: '4. Producir y revisar las piezas: textos, diseños, subtítulos, formatos.',
+    yoiFn5: '5. Gestionar publicaciones y perfiles en Meta Business Suite.',
+    yoiFn6: '6. Medir y explicar los resultados con informe mensual.',
+    yoiFn7: '1. Comprender el negocio y su público objetivo.',
+    yoiFn8: '2. Preparar la identidad y el mensaje: logotipos, catálogos, piezas comerciales.',
+    yoiFn9: '3. Mantener originales y comprobar permisos de recursos utilizados.',
+    yoiFn10: '5. Conservar archivos editables y versiones finales.',
+    yoiFn11: '1. Conducir la publicidad contratada en Meta Ads Manager.',
+    yoiFn12: '2. Preparar objetivo, audiencia, piezas y presupuesto.',
+    yoiFn13: '3. Coordinar con Elton la medición técnica.',
+    yoiFn14: '4. Registrar los cambios de campaña.',
+    yoiFn15: '1. Planificar el video: guion, formato, canal y objetivo.',
+    yoiFn16: '2. Organizar las grabaciones con equipo básico.',
+    yoiFn17: '3. Editar videos con CapCut: clips, sonido, subtítulos.',
+    yoiFn18: '4. Revisar portugués, datos, precios, enlaces y formatos.',
+    yoiFn19: '5. Conservar archivos editables y versiones finales.',
+    ernFunctions: 'Funciones de Ernesto en este servicio:',
+    ernFn1: '1. Buscar y seleccionar posibles clientes: revisar canales públicos, registrar necesidad observada.',
+    ernFn2: '2. Presentar la agencia y escuchar: preguntar por productos, dificultades, presupuesto y urgencia.',
+    ernFn3: '3. Documentar las respuestas antes de proponer una solución.',
+    ernFn4: '4. Elaborar diagnóstico con alcance, precio y entregables.',
+    ernFn5: '5. Informar ventas y desarrollar alianzas locales.',
+    ernFn6: '1. Preparar propuestas que se puedan cumplir: alcance, precio, entregables, calendario y pagos.',
+    ernFn7: '2. Dar seguimiento y cerrar acuerdos: registrar próxima acción, responder preguntas.',
+    ernFn8: '3. Aplicar descuentos dentro de las condiciones acordadas por el equipo.',
+    ernFn9: '4. Conservar la aceptación y el contrato correspondiente.',
+    ernFn10: '5. Informar ventas y desarrollar alianzas locales.',
+    ernFn11: '1. Administrar la relación comercial: seguimiento, entregas y renovaciones.',
+    ernFn12: '2. Registrar reclamaciones y derivarlas a Elton o Yoisielis.',
+    ernFn13: '3. Controlar cobros y documentación: facturas, importes, vencimientos.',
+    ernFn14: '4. Recordar pagos y reunir información para el contador.',
+    ernFn15: '5. Informar ventas cada semana: oportunidades, cierres, cobros.',
+    ernFn16: '6. Buscar recomendaciones y alianzas locales.',
+    summaryTitle: 'Tu solución',
+    summarySubtitle: 'Resumen en tiempo real',
+    emptyState: 'Selecciona servicios para comenzar a construir tu paquete',
+    investLabel: 'Inversión estimada',
+    breakdownDefault: 'Valores Loop Avante · Presupuesto final tras diagnóstico',
+    whatsappBtn: 'Solicitar propuesta por WhatsApp',
+    viewTeam: 'Ver equipo completo',
+    eyebrowTeam: '03 · Equipo',
+    teamTitle: 'Los tres pilares',
+    teamLead: 'Tres socios, tres especialidades, un único ciclo coordinado. Cada tarea tiene un responsable principal identificado. Sin intermediarios.',
+    illustTech: 'Elton construye',
+    illustMarketing: 'Yoisielis crea',
+    illustSales: 'Ernesto conecta',
+    eltonRole: 'Tecnología y Desarrollo',
+    eltonDesc: 'Convierte las necesidades del cliente en soluciones digitales que funcionan y pueden mantenerse. Estimación técnica, construcción, pruebas, publicación y soporte.',
+    eltonMainFunctions: 'Funciones principales:',
+    eltonMain1: 'Evaluar y presupuestar trabajo técnico',
+    eltonMain2: 'Construir presencia digital',
+    eltonMain3: 'Desarrollar tiendas y aplicaciones',
+    eltonMain4: 'Revisar calidad antes de publicar',
+    eltonMain5: 'Cuidar accesos y respaldos',
+    eltonMain6: 'Atender mantenimiento e incidencias',
+    eltonMain7: 'Documentar y enseñar el uso',
+    eltonMain8: 'Mantener recursos de la agencia',
+    yoiRole: 'Marketing y Contenidos',
+    yoiDesc: 'Define cómo se presenta la oferta, prepara contenido y mide la respuesta del público. Estrategia, identidad visual, publicaciones, videos y campañas.',
+    yoiMainFunctions: 'Funciones principales:',
+    yoiMain1: 'Comprender el negocio y su público',
+    yoiMain2: 'Preparar identidad y mensaje',
+    yoiMain3: 'Organizar calendario de contenidos',
+    yoiMain4: 'Producir y revisar piezas',
+    yoiMain5: 'Gestionar publicaciones y perfiles',
+    yoiMain6: 'Conducir publicidad contratada',
+    yoiMain7: 'Medir y explicar resultados',
+    yoiMain8: 'Promocionar Loop Avante',
+    ernRole: 'Comercial y Clientes',
+    ernDesc: 'Transforma conversaciones en propuestas y acompaña la relación comercial completa. Captación, diagnóstico, ventas, cobros y renovaciones.',
+    ernMainFunctions: 'Funciones principales:',
+    ernMain1: 'Buscar y seleccionar clientes',
+    ernMain2: 'Presentar la agencia y escuchar',
+    ernMain3: 'Preparar propuestas viables',
+    ernMain4: 'Dar seguimiento y cerrar acuerdos',
+    ernMain5: 'Organizar el comienzo del cliente',
+    ernMain6: 'Administrar relación comercial',
+    ernMain7: 'Controlar cobros y documentación',
+    ernMain8: 'Informar ventas y alianzas',
+    eyebrowWhy: '04 · Transparencia',
+    whyTitle: '¿Por qué Loop Avante?',
+    whyLead: 'Cada servicio tiene un responsable identificado y entregables documentados. Sabes quién hace qué, cuánto cuesta y cuándo se entrega.',
+    infoNoInterLabel: 'Sin intermediarios',
+    infoNoInterValue: '3 especialistas',
+    infoNoInterDesc: 'Trabajas directamente con quien ejecuta el trabajo. Sin agencia intermediaria, sin costes inflados.',
+    infoPriceLabel: 'Precios transparentes',
+    infoPriceValue: 'Sin sorpresas',
+    infoPriceDesc: 'Cada servicio tiene un valor claro antes de comenzar. El presupuesto final se confirma tras el diagnóstico gratuito con Ernesto.',
+    infoDelivLabel: 'Entregables',
+    infoDelivValue: 'Documentados',
+    infoDelivDesc: 'Cada proyecto incluye estimación, solución probada, registro de aceptación y guía de uso.',
+    infoSupportLabel: 'Soporte',
+    infoSupportValue: 'Continuo',
+    infoSupportDesc: 'Mantenimiento, incidencias y renovaciones gestionadas por el mismo equipo que construyó tu proyecto.',
+    eyebrowStart: 'Comenzar',
+    startTitle: '¿Listo para tu ciclo?',
+    startLead: 'Conversemos sobre tu comercio. Ernesto recibe tu consulta, Elton valida la parte técnica y Yoisielis el trabajo creativo. Un solo ciclo, tres especialistas.',
+    ctaErnesto: 'Hablar con Ernesto →',
+    ctaDiag: 'Solicitar diagnóstico gratuito',
+    footerLocation: 'Loop Avante · Curitiba, PR · Brasil',
+    footerMotto: 'Tres especialistas. Un ciclo. Tu comercio avante.',
+    perMonth: '/mes',
+    perMonthFees: '/mes (honorarios)',
+    responsible: 'Responsable',
+    oneTime: 'Pago único',
+    monthly: 'Mensual',
+    valuesLoop: 'Valores Loop Avante',
+    whatsappMessage: 'Hola Loop Avante, me interesa: '
+  },
+  pt: {
+    tagline: '"Três especialistas. Um ciclo."',
+    mottoStrong: 'Excelência técnica, criatividade estratégica e compromisso comercial em cada entrega.',
+    mottoText: 'Qualidade sênior sem intermediários. Construímos sua solução digital com transparência total.',
+    ctaBuild: 'Ver nossos serviços →',
+    ctaTeam: 'Conhecer a equipe',
+    eyebrowOverview: '01 · Nossos serviços',
+    overviewTitle: '11 serviços. 3 especialistas. 1 ciclo.',
+    overviewLead: 'Visão geral de tudo o que a Loop Avante pode fazer pelo seu comércio. Clique em qualquer serviço para ir direto ao construtor.',
+    ovLanding: 'Página única otimizada para conversão.',
+    ovSite: 'Múltiplas páginas, blog e SEO.',
+    ovEcommerce: 'Loja online com pagamentos e envios.',
+    ovMaintenance: 'Backups, atualizações e suporte.',
+    ovSocial: '12 publicações/mês + relatório.',
+    ovIdentity: 'Logo, cores, tipografias e manual.',
+    ovTraffic: 'Meta Ads no Facebook e Instagram.',
+    ovVideo: 'Gravação, edição e legendas.',
+    ovDiagnosis: 'Análise do seu comércio e concorrência.',
+    ovStrategy: 'Plano de captação e roteiro de vendas.',
+    ovFollowup: 'Clientes, cobranças e alianças.',
+    eyebrowServices: '02 · Construtor de Soluções',
+    configTitle: 'Construa seu pacote sob medida',
+    configLead: 'Selecione os serviços que você precisa. O preço, o tempo estimado e o especialista responsável são atualizados em tempo real. Sem surpresas, sem letra miúda.',
+    guideTitle: 'Não sabe o que precisa?',
+    guideLead: 'Identifique sua situação e sugerimos os serviços mais adequados. Se seu caso é diferente, use a última opção.',
+    guide1Title: '"Não tenho presença online"',
+    guide1Desc: 'Meu comércio não aparece no Google nem tem redes sociais.',
+    guide1Suggest: '→ Landing + Identidade visual',
+    guide2Title: '"Tenho clientes mas quero mais"',
+    guide2Desc: 'Já vendo, mas preciso atrair mais clientes de forma constante.',
+    guide2Suggest: '→ Redes sociais + Tráfego pago',
+    guide3Title: '"Quero vender online"',
+    guide3Desc: 'Meus produtos devem poder ser comprados pela internet, 24/7.',
+    guide3Suggest: '→ E-commerce + Manutenção',
+    guide4Title: '"Não sei o que está falhando"',
+    guide4Desc: 'Sinto que algo não funciona no meu negócio mas não sei o quê.',
+    guide4Suggest: '→ Diagnóstico + Estratégia comercial',
+    guide5Title: '"Minha imagem parece amadora"',
+    guide5Desc: 'Meu logo, cores e publicações não transmitem profissionalismo.',
+    guide5Suggest: '→ Identidade visual + Redes sociais',
+    guide6Title: '"Quero aparecer no Google Maps"',
+    guide6Desc: 'Os clientes da minha região devem me encontrar facilmente.',
+    guide6Suggest: '→ Site institucional + Tráfego pago',
+    guide7Title: '"Quero vídeos profissionais"',
+    guide7Desc: 'Preciso de Reels e vídeos que realmente gerem interação.',
+    guide7Suggest: '→ Vídeos / Reels + Redes sociais',
+    guide8Title: '"Quero que alguém gerencie tudo"',
+    guide8Desc: 'Não tenho tempo. Preciso de uma equipe que cuide de tudo.',
+    guide8Suggest: '→ Acompanhamento + Redes + Manutenção',
+    guide9Title: 'Seu caso é diferente?',
+    guide9Desc: 'Conte-nos o que você precisa e montamos um pacote sob medida com os 3 especialistas.',
+    guide9Suggest: '→ Falar diretamente com Ernesto',
+    moreMessage: 'Olá Loop Avante, meu caso é diferente das opções do site. Gostaria de conversar diretamente com Ernesto para montar um pacote sob medida.',
+    techTitle: 'Tecnologia e Desenvolvimento',
+    techOwner: 'Responsável: Elton Ali',
+    svcLanding: 'Landing Page profissional',
+    descLanding: 'Uma única página focada em converter visitantes em clientes. Ideal para apresentar seu negócio, receber consultas pelo WhatsApp e aparecer no Google.',
+    priceLanding: 'R$ 1.500 – R$ 3.000 <small>· pagamento único · 7-14 dias</small>',
+    svcSite: 'Site institucional completo',
+    descSite: 'Várias páginas com informação completa do seu negócio: quem somos, serviços, blog e contato. Para comércios que querem transmitir seriedade e confiança.',
+    priceSite: 'R$ 3.500 – R$ 8.000 <small>· pagamento único · 21-45 dias</small>',
+    svcEcommerce: 'Loja online (E-commerce)',
+    descEcommerce: 'Venda seus produtos pela internet 24 horas. Pagamentos seguros, gestão de estoque e envios configurados. Seu comércio aberto mesmo quando você descansa.',
+    priceEcommerce: 'R$ 8.000 – R$ 15.000 <small>· pagamento único · 45-90 dias</small>',
+    svcMaintenance: 'Manutenção técnica mensal',
+    descMaintenance: 'Seu site sempre funcionando. Backups, atualizações, correção de erros e suporte contínuo. Para você não precisar se preocupar com a parte técnica.',
+    priceMaintenance: 'R$ 400 – R$ 900 <small>/mês</small>',
+    marketingTitle: 'Marketing e Conteúdo',
+    marketingOwner: 'Responsável: Yoisielis',
+    svcSocial: 'Gestão de redes sociais',
+    descSocial: 'Seu comércio presente no Instagram e Facebook com conteúdo profissional toda semana. Nós criamos, desenhamos e publicamos. Você só aprova.',
+    priceSocial: 'R$ 1.200 – R$ 2.500 <small>/mês</small>',
+    svcIdentity: 'Identidade visual e marca',
+    descIdentity: 'Um logotipo profissional, cores que representam seu negócio e uma imagem coerente em todos os lugares. Para deixar de parecer improvisado e transmitir confiança.',
+    priceIdentity: 'R$ 1.800 – R$ 3.500 <small>· pagamento único · 14-21 dias</small>',
+    svcTraffic: 'Tráfego pago (Meta Ads)',
+    descTraffic: 'Anúncios pagos no Facebook e Instagram para chegar a clientes específicos da sua região. Resultados mensuráveis desde o primeiro dia. O investimento publicitário é pago à parte.',
+    priceTraffic: 'R$ 800 – R$ 2.000 <small>/mês (honorários)</small>',
+    svcVideo: 'Vídeo institucional / Reels',
+    descVideo: 'Vídeos profissionais para apresentar seu negócio ou produtos. Gravação, edição, legendas e formato otimizado para redes sociais. O que mais gera engajamento hoje.',
+    priceVideo: 'R$ 900 – R$ 2.200 <small>· por vídeo · 7-14 dias</small>',
+    salesTitle: 'Comercial e Clientes',
+    salesOwner: 'Responsável: Ernesto',
+    svcDiagnosis: 'Diagnóstico comercial',
+    descDiagnosis: 'Analisamos seu comércio, sua concorrência e seus canais públicos. Dizemos o que está funcionando, o que não, e onde estão as oportunidades reais de melhoria.',
+    priceDiagnosis: 'R$ 800 – R$ 1.500 <small>· pagamento único · 7 dias</small>',
+    svcStrategy: 'Estratégia comercial completa',
+    descStrategy: 'Um plano claro para captar mais clientes: como se apresentar, o que oferecer, como fechar vendas e como manter os que já tem. Com roteiro e passos concretos.',
+    priceStrategy: 'R$ 1.500 – R$ 2.800 <small>· pagamento único · 14 dias</small>',
+    svcFollowup: 'Acompanhamento comercial mensal',
+    descFollowup: 'Alguém cuida dos seus clientes, cobranças, renovações e alianças locais. Você se concentra em operar seu negócio; nós gerenciamos a parte comercial.',
+    priceFollowup: 'R$ 1.000 – R$ 2.000 <small>/mês</small>',
+    seeMore: 'Ver o que inclui',
+    landingIncludes: 'O que inclui este serviço:',
+    landingI1: 'Design adaptado para celulares e computadores',
+    landingI2: 'Formulário de contato e botão direto para WhatsApp',
+    landingI3: 'Configuração de domínio (.com.br) e hospedagem',
+    landingI4: 'E-mail profissional (voce@seunegocio.com.br)',
+    landingI5: 'Otimização básica para Google (SEO)',
+    landingI6: 'Testes em computador e celular antes de publicar',
+    landingNote: 'Ideal para: comércios que começam, serviços profissionais, eventos ou produtos únicos.',
+    siteIncludes: 'O que inclui este serviço:',
+    siteI1: 'Até 8 páginas (início, serviços, nós, contato, etc.)',
+    siteI2: 'Blog integrado para publicar artigos',
+    siteI3: 'SEO técnico avançado para aparecer melhor no Google',
+    siteI4: 'Domínio, hospedagem e e-mail profissional configurados',
+    siteI5: 'Painel para você mesmo editar textos e fotos',
+    siteI6: 'Guia de uso e formação básica incluídos',
+    siteNote: 'Ideal para: empresas estabelecidas, consultórios, escritórios profissionais, restaurantes.',
+    ecommerceIncludes: 'O que inclui este serviço:',
+    ecommerceI1: 'Catálogo de produtos com fotos, preços e descrições',
+    ecommerceI2: 'Integração com gateways de pagamento (Pix, cartão, boleto)',
+    ecommerceI3: 'Cálculo automático de envios por CEP',
+    ecommerceI4: 'Painel para gerenciar pedidos, estoque e clientes',
+    ecommerceI5: 'Testes completos de compra antes de lançar',
+    ecommerceI6: 'Formação para você gerenciar sua loja de forma autônoma',
+    ecommerceNote: 'Ideal para: lojas de roupa, alimentação, artesanato, produtos especializados.',
+    maintenanceIncludes: 'O que inclui este serviço:',
+    maintenanceI1: 'Backups automáticos semanais',
+    maintenanceI2: 'Atualizações de segurança do sistema',
+    maintenanceI3: 'Correção de erros e falhas técnicas',
+    maintenanceI4: 'Monitoramento de disponibilidade 24/7',
+    maintenanceI5: 'Pequenos ajustes de conteúdo incluídos',
+    maintenanceI6: 'Relatório mensal de estado',
+    maintenanceNote: 'Recomendado para qualquer site ou loja online que já esteja funcionando.',
+    socialIncludes: 'O que inclui este serviço:',
+    socialI1: '12 publicações profissionais por mês (3 por semana)',
+    socialI2: 'Calendário editorial mensal aprovado com você',
+    socialI3: 'Design gráfico de cada peça',
+    socialI4: 'Textos persuasivos em português',
+    socialI5: 'Programação e publicação automática',
+    socialI6: 'Relatório mensal com resultados e recomendações',
+    socialNote: 'Ideal para: comércios que querem crescer nas redes sem dedicar tempo a criar conteúdo.',
+    identityIncludes: 'O que inclui este serviço:',
+    identityI1: 'Logotipo principal e versões alternativas',
+    identityI2: 'Paleta de cores da marca',
+    identityI3: 'Tipografias recomendadas',
+    identityI4: 'Tom de voz e estilo de comunicação',
+    identityI5: 'Manual básico de uso da marca',
+    identityI6: 'Arquivos editáveis em todos os formatos',
+    identityNote: 'Imprescindível antes de qualquer outro serviço de marketing ou web.',
+    trafficIncludes: 'O que inclui este serviço:',
+    trafficI1: 'Estratégia de campanhas segundo seus objetivos',
+    trafficI2: 'Criação dos anúncios (imagem + texto)',
+    trafficI3: 'Segmentação por região, idade e interesses',
+    trafficI4: 'Otimização semanal das campanhas',
+    trafficI5: 'Relatório mensal de resultados',
+    trafficI6: 'Você aprova o orçamento publicitário',
+    trafficNote: 'Recomendado quando você já tem uma base mínima (web ou redes) para onde enviar os clientes.',
+    videoIncludes: 'O que inclui este serviço:',
+    videoI1: 'Roteiro e planejamento do vídeo',
+    videoI2: 'Gravação com equipamento básico (luz + microfone)',
+    videoI3: 'Edição profissional com cortes dinâmicos',
+    videoI4: 'Legendas integradas',
+    videoI5: 'Formatos adaptados (Reels, Stories, Feed)',
+    videoI6: 'Entrega em alta qualidade pronta para publicar',
+    videoNote: 'Vídeos em Reels geram até 5 vezes mais interação que imagens estáticas.',
+    diagnosisIncludes: 'O que inclui este serviço:',
+    diagnosisI1: 'Análise da sua presença online atual',
+    diagnosisI2: 'Estudo de 3-5 concorrentes diretos',
+    diagnosisI3: 'Revisão de canais públicos (Google, redes)',
+    diagnosisI4: 'Identificação de oportunidades concretas',
+    diagnosisI5: 'Relatório escrito com conclusões',
+    diagnosisI6: 'Reunião de 1 hora para explicar resultados',
+    diagnosisNote: 'Recomendado como primeiro passo antes de qualquer investimento em marketing ou web.',
+    strategyIncludes: 'O que inclui este serviço:',
+    strategyI1: 'Definição da sua proposta de valor',
+    strategyI2: 'Plano de captação de clientes',
+    strategyI3: 'Roteiro de vendas adaptado ao seu negócio',
+    strategyI4: 'Estratégia de preços e ofertas',
+    strategyI5: 'Acompanhamento inicial de 30 dias',
+    strategyI6: 'Documento completo com passos a seguir',
+    strategyNote: 'Para comércios que já têm o básico e querem escalar vendas de forma organizada.',
+    followupIncludes: 'O que inclui este serviço:',
+    followupI1: 'Acompanhamento contínuo de clientes ativos',
+    followupI2: 'Gestão de cobranças e lembretes',
+    followupI3: 'Renovações e vendas adicionais',
+    followupI4: 'Desenvolvimento de alianças locais',
+    followupI5: 'Relatório semanal de atividade comercial',
+    followupI6: 'Reunião mensal de revisão',
+    followupNote: 'Ideal para negócios que não têm tempo ou pessoa dedicada à gestão comercial.',
+    eltonFunctions: 'Funções de Elton neste projeto:',
+    eltonFn1: '1. Avaliar e orçar o trabalho técnico: horas, dependências, materiais e prazo.',
+    eltonFn2: '2. Construir a página: adaptar para celulares, formulários, links para WhatsApp.',
+    eltonFn3: '3. Configurar domínio, hospedagem, e-mail e conexão segura.',
+    eltonFn4: '4. Revisar qualidade antes de publicar: links, formulários, percurso do usuário.',
+    eltonFn5: '5. Cuidar acessos e backups: inventário de contas, autenticação adicional.',
+    eltonFn6: '6. Documentar e ensinar o uso: guia breve, acessos acordados, formação.',
+    eltonFn7: '2. Construir a presença digital com WordPress: páginas, blog, SEO técnico.',
+    eltonFn8: '3. Configurar domínio, hospedagem, e-mail e conexão segura.',
+    eltonFn9: '1. Configurar loja sobre WooCommerce ou plataforma similar.',
+    eltonFn10: '2. Testar pagamentos, entregas e confirmações antes de publicar.',
+    eltonFn11: '3. Dividir a solução em fases com aceitação definida.',
+    eltonFn12: '1. Atender manutenção e incidentes: revisar solicitações, estimar prioridade e resolver.',
+    eltonFn13: '3. Registrar o que foi feito e quanto tempo consumiu.',
+    eltonFn14: '4. Comunicar a Ernesto as ampliações de escopo e os prazos.',
+    eltonFn15: '5. Cada mês comprobar backups, acessos e renovações.',
+    yoiFunctions: 'Funções de Yoisielis neste serviço:',
+    yoiFn1: '1. Compreender o negócio e seu público: produtos, compradores, diferenças comerciais.',
+    yoiFn2: '2. Preparar a identidade e a mensagem: tom, cores, tipografias.',
+    yoiFn3: '3. Organizar o calendário de conteúdos: temas, formatos, canais e datas.',
+    yoiFn4: '4. Produzir e revisar as peças: textos, designs, legendas, formatos.',
+    yoiFn5: '5. Gerenciar publicações e perfis no Meta Business Suite.',
+    yoiFn6: '6. Medir e explicar os resultados com relatório mensal.',
+    yoiFn7: '1. Compreender o negócio e seu público objetivo.',
+    yoiFn8: '2. Preparar a identidade e a mensagem: logotipos, catálogos, peças comerciais.',
+    yoiFn9: '3. Manter originais e comprobar permissões de recursos utilizados.',
+    yoiFn10: '5. Conservar arquivos editáveis e versões finais.',
+    yoiFn11: '1. Conduzir a publicidade contratada no Meta Ads Manager.',
+    yoiFn12: '2. Preparar objetivo, audiência, peças e orçamento.',
+    yoiFn13: '3. Coordenar com Elton a medição técnica.',
+    yoiFn14: '4. Registrar as mudanças de campanha.',
+    yoiFn15: '1. Planejar o vídeo: roteiro, formato, canal e objetivo.',
+    yoiFn16: '2. Organizar as gravações com equipamento básico.',
+    yoiFn17: '3. Editar vídeos com CapCut: clips, som, legendas.',
+    yoiFn18: '4. Revisar português, dados, preços, links e formatos.',
+    yoiFn19: '5. Conservar arquivos editáveis e versões finais.',
+    ernFunctions: 'Funções de Ernesto neste serviço:',
+    ernFn1: '1. Buscar e selecionar possíveis clientes: revisar canais públicos, registrar necessidade observada.',
+    ernFn2: '2. Apresentar a agência e ouvir: perguntar por produtos, dificuldades, orçamento e urgência.',
+    ernFn3: '3. Documentar as respostas antes de propor uma solução.',
+    ernFn4: '4. Elaborar diagnóstico com escopo, preço e entregáveis.',
+    ernFn5: '5. Informar vendas e desenvolver alianças locais.',
+    ernFn6: '1. Preparar propostas que se possam cumprir: escopo, preço, entregáveis, calendário e pagamentos.',
+    ernFn7: '2. Dar acompanhamento e fechar acordos: registrar próxima ação, responder perguntas.',
+    ernFn8: '3. Aplicar descontos dentro das condições acordadas pela equipe.',
+    ernFn9: '4. Conservar a aceitação e o contrato correspondente.',
+    ernFn10: '5. Informar vendas e desenvolver alianças locais.',
+    ernFn11: '1. Administrar a relação comercial: acompanhamento, entregas e renovações.',
+    ernFn12: '2. Registrar reclamações e derivá-las a Elton ou Yoisielis.',
+    ernFn13: '3. Controlar cobranças e documentação: faturas, importes, vencimentos.',
+    ernFn14: '4. Lembrar pagamentos e reunir informação para o contador.',
+    ernFn15: '5. Informar vendas cada semana: oportunidades, fechamentos, cobranças.',
+    ernFn16: '6. Buscar recomendações e alianças locais.',
+    summaryTitle: 'Sua solução',
+    summarySubtitle: 'Resumo em tempo real',
+    emptyState: 'Selecione serviços para começar a construir seu pacote',
+    investLabel: 'Investimento estimado',
+    breakdownDefault: 'Valores Loop Avante · Orçamento final após diagnóstico',
+    whatsappBtn: 'Solicitar proposta pelo WhatsApp',
+    viewTeam: 'Ver equipe completa',
+    eyebrowTeam: '03 · Equipe',
+    teamTitle: 'Os três pilares',
+    teamLead: 'Três sócios, três especialidades, um único ciclo coordenado. Cada tarefa tem um responsável principal identificado. Sem intermediários.',
+    illustTech: 'Elton constrói',
+    illustMarketing: 'Yoisielis cria',
+    illustSales: 'Ernesto conecta',
+    eltonRole: 'Tecnologia e Desenvolvimento',
+    eltonDesc: 'Transforma as necessidades do cliente em soluções digitais que funcionam e podem ser mantidas. Estimativa técnica, construção, testes, publicação e suporte.',
+    eltonMainFunctions: 'Funções principais:',
+    eltonMain1: 'Avaliar e orçar trabalho técnico',
+    eltonMain2: 'Construir presença digital',
+    eltonMain3: 'Desenvolver lojas e aplicações',
+    eltonMain4: 'Revisar qualidade antes de publicar',
+    eltonMain5: 'Cuidar acessos e backups',
+    eltonMain6: 'Atender manutenção e incidentes',
+    eltonMain7: 'Documentar e ensinar o uso',
+    eltonMain8: 'Manter recursos da agência',
+    yoiRole: 'Marketing e Conteúdo',
+    yoiDesc: 'Define como a oferta é apresentada, prepara conteúdo e mede a resposta do público. Estratégia, identidade visual, publicações, vídeos e campanhas.',
+    yoiMainFunctions: 'Funções principais:',
+    yoiMain1: 'Compreender o negócio e seu público',
+    yoiMain2: 'Preparar identidade e mensagem',
+    yoiMain3: 'Organizar calendário de conteúdos',
+    yoiMain4: 'Produzir e revisar peças',
+    yoiMain5: 'Gerenciar publicações e perfis',
+    yoiMain6: 'Conduzir publicidade contratada',
+    yoiMain7: 'Medir e explicar resultados',
+    yoiMain8: 'Promover Loop Avante',
+    ernRole: 'Comercial e Clientes',
+    ernDesc: 'Transforma conversas em propostas e acompanha a relação comercial completa. Captação, diagnóstico, vendas, cobranças e renovações.',
+    ernMainFunctions: 'Funções principais:',
+    ernMain1: 'Buscar e selecionar clientes',
+    ernMain2: 'Apresentar a agência e ouvir',
+    ernMain3: 'Preparar propostas viáveis',
+    ernMain4: 'Dar acompanhamento e fechar acordos',
+    ernMain5: 'Organizar o começo do cliente',
+    ernMain6: 'Administrar relação comercial',
+    ernMain7: 'Controlar cobranças e documentação',
+    ernMain8: 'Informar vendas e alianças',
+    eyebrowWhy: '04 · Transparência',
+    whyTitle: 'Por que Loop Avante?',
+    whyLead: 'Cada serviço tem um responsável identificado e entregáveis documentados. Você sabe quem faz o quê, quanto custa e quando será entregue.',
+    infoNoInterLabel: 'Sem intermediários',
+    infoNoInterValue: '3 especialistas',
+    infoNoInterDesc: 'Você trabalha diretamente com quem executa o trabalho. Sem agência intermediária, sem custos inflados.',
+    infoPriceLabel: 'Preços transparentes',
+    infoPriceValue: 'Sem surpresas',
+    infoPriceDesc: 'Cada serviço tem um valor claro antes de começar. O orçamento final é confirmado após o diagnóstico gratuito com Ernesto.',
+    infoDelivLabel: 'Entregáveis',
+    infoDelivValue: 'Documentados',
+    infoDelivDesc: 'Cada projeto inclui estimativa, solução testada, registro de aceitação e guia de uso.',
+    infoSupportLabel: 'Suporte',
+    infoSupportValue: 'Contínuo',
+    infoSupportDesc: 'Manutenção, incidentes e renovações gerenciadas pela mesma equipe que construiu seu projeto.',
+    eyebrowStart: 'Começar',
+    startTitle: 'Pronto para o seu ciclo?',
+    startLead: 'Vamos conversar sobre o seu comércio. Ernesto recebe sua consulta, Elton valida a parte técnica e Yoisielis o trabalho criativo. Um único ciclo, três especialistas.',
+    ctaErnesto: 'Falar com Ernesto →',
+    ctaDiag: 'Solicitar diagnóstico gratuito',
+    footerLocation: 'Loop Avante · Curitiba, PR · Brasil',
+    footerMotto: 'Três especialistas. Um ciclo. Seu comércio avante.',
+    perMonth: '/mês',
+    perMonthFees: '/mês (honorários)',
+    responsible: 'Responsável',
+    oneTime: 'Pagamento único',
+    monthly: 'Mensal',
+    valuesLoop: 'Valores Loop Avante',
+    whatsappMessage: 'Olá Loop Avante, me interesso por: '
+  },
+  en: {
+    tagline: '"Three specialists. One cycle."',
+    mottoStrong: 'Technical excellence, strategic creativity and commercial commitment in every delivery.',
+    mottoText: 'Senior quality without intermediaries. We build your digital solution with total transparency.',
+    ctaBuild: 'View our services →',
+    ctaTeam: 'Meet the team',
+    eyebrowOverview: '01 · Our services',
+    overviewTitle: '11 services. 3 specialists. 1 cycle.',
+    overviewLead: 'General view of everything Loop Avante can do for your business. Click on any service to go directly to the builder.',
+    ovLanding: 'Single page optimized for conversion.',
+    ovSite: 'Multiple pages, blog and SEO.',
+    ovEcommerce: 'Online store with payments and shipping.',
+    ovMaintenance: 'Backups, updates and support.',
+    ovSocial: '12 posts/month + report.',
+    ovIdentity: 'Logo, colors, typography and manual.',
+    ovTraffic: 'Meta Ads on Facebook and Instagram.',
+    ovVideo: 'Recording, editing and subtitles.',
+    ovDiagnosis: 'Analysis of your business and competition.',
+    ovStrategy: 'Acquisition plan and sales script.',
+    ovFollowup: 'Clients, billing and partnerships.',
+    eyebrowServices: '02 · Solution Builder',
+    configTitle: 'Build your custom package',
+    configLead: 'Select the services you need. Price, estimated time and responsible specialist update in real time. No surprises, no fine print.',
+    guideTitle: "Don't know what you need?",
+    guideLead: 'Identify your situation and we suggest the most suitable services. If your case is different, use the last option.',
+    guide1Title: '"I have no online presence"',
+    guide1Desc: 'My business doesn\'t appear on Google and has no social media.',
+    guide1Suggest: '→ Landing + Visual identity',
+    guide2Title: '"I have clients but want more"',
+    guide2Desc: 'I already sell, but I need to attract more clients consistently.',
+    guide2Suggest: '→ Social media + Paid traffic',
+    guide3Title: '"I want to sell online"',
+    guide3Desc: 'My products must be purchasable online, 24/7.',
+    guide3Suggest: '→ E-commerce + Maintenance',
+    guide4Title: '"I don\'t know what\'s failing"',
+    guide4Desc: 'I feel something isn\'t working in my business but I don\'t know what.',
+    guide4Suggest: '→ Diagnosis + Commercial strategy',
+    guide5Title: '"My image looks amateur"',
+    guide5Desc: 'My logo, colors and posts don\'t convey professionalism.',
+    guide5Suggest: '→ Visual identity + Social media',
+    guide6Title: '"I want to appear on Google Maps"',
+    guide6Desc: 'Clients in my area should find me easily.',
+    guide6Suggest: '→ Institutional site + Paid traffic',
+    guide7Title: '"I want professional videos"',
+    guide7Desc: 'I need Reels and videos that really generate engagement.',
+    guide7Suggest: '→ Videos / Reels + Social media',
+    guide8Title: '"I want someone to manage everything"',
+    guide8Desc: 'I have no time. I need a team that handles everything.',
+    guide8Suggest: '→ Follow-up + Social + Maintenance',
+    guide9Title: 'Is your case different?',
+    guide9Desc: 'Tell us what you need and we build a custom package with the 3 specialists.',
+    guide9Suggest: '→ Talk directly to Ernesto',
+    moreMessage: 'Hi Loop Avante, my case is different from the options on the site. I would like to talk directly to Ernesto to build a custom package.',
+    techTitle: 'Technology & Development',
+    techOwner: 'Responsible: Elton Ali',
+    svcLanding: 'Professional Landing Page',
+    descLanding: 'A single page focused on converting visitors into clients. Ideal to present your business, receive WhatsApp inquiries and appear on Google.',
+    priceLanding: 'R$ 1,500 – R$ 3,000 <small>· one-time payment · 7-14 days</small>',
+    svcSite: 'Complete institutional website',
+    descSite: 'Multiple pages with complete information about your business: about us, services, blog and contact. For businesses that want to convey seriousness and trust.',
+    priceSite: 'R$ 3,500 – R$ 8,000 <small>· one-time payment · 21-45 days</small>',
+    svcEcommerce: 'Online store (E-commerce)',
+    descEcommerce: 'Sell your products online 24 hours a day. Secure payments, inventory management and configured shipping. Your business open even when you rest.',
+    priceEcommerce: 'R$ 8,000 – R$ 15,000 <small>· one-time payment · 45-90 days</small>',
+    svcMaintenance: 'Monthly technical maintenance',
+    descMaintenance: 'Your site always working. Backups, updates, bug fixes and continuous support. So you don\'t have to worry about technical matters.',
+    priceMaintenance: 'R$ 400 – R$ 900 <small>/month</small>',
+    marketingTitle: 'Marketing & Content',
+    marketingOwner: 'Responsible: Yoisielis',
+    svcSocial: 'Social media management',
+    descSocial: 'Your business present on Instagram and Facebook with professional content every week. We create, design and publish. You just approve.',
+    priceSocial: 'R$ 1,200 – R$ 2,500 <small>/month</small>',
+    svcIdentity: 'Visual identity & branding',
+    descIdentity: 'A professional logo, colors that represent your business and a coherent image everywhere. To stop looking improvised and convey trust.',
+    priceIdentity: 'R$ 1,800 – R$ 3,500 <small>· one-time payment · 14-21 days</small>',
+    svcTraffic: 'Paid traffic (Meta Ads)',
+    descTraffic: 'Paid ads on Facebook and Instagram to reach specific clients in your area. Measurable results from day one. Ad spend is paid separately.',
+    priceTraffic: 'R$ 800 – R$ 2,000 <small>/month (fees)</small>',
+    svcVideo: 'Institutional video / Reels',
+    descVideo: 'Professional videos to present your business or products. Recording, editing, subtitles and format optimized for social media. What generates the most engagement today.',
+    priceVideo: 'R$ 900 – R$ 2,200 <small>· per video · 7-14 days</small>',
+    salesTitle: 'Commercial & Clients',
+    salesOwner: 'Responsible: Ernesto',
+    svcDiagnosis: 'Commercial diagnosis',
+    descDiagnosis: 'We analyze your business, your competition and your public channels. We tell you what works, what doesn\'t, and where the real improvement opportunities are.',
+    priceDiagnosis: 'R$ 800 – R$ 1,500 <small>· one-time payment · 7 days</small>',
+    svcStrategy: 'Complete commercial strategy',
+    descStrategy: 'A clear plan to attract more clients: how to present yourself, what to offer, how to close sales and how to keep the ones you have. With script and concrete steps.',
+    priceStrategy: 'R$ 1,500 – R$ 2,800 <small>· one-time payment · 14 days</small>',
+    svcFollowup: 'Monthly commercial follow-up',
+    descFollowup: 'Someone takes care of your clients, billing, renewals and local partnerships. You focus on running your business; we manage the commercial side.',
+    priceFollowup: 'R$ 1,000 – R$ 2,000 <small>/month</small>',
+    seeMore: 'See what\'s included',
+    landingIncludes: 'What this service includes:',
+    landingI1: 'Design adapted for mobile and desktop',
+    landingI2: 'Contact form and direct WhatsApp button',
+    landingI3: 'Domain (.com.br) and hosting configuration',
+    landingI4: 'Professional email (you@yourbusiness.com.br)',
+    landingI5: 'Basic Google optimization (SEO)',
+    landingI6: 'Tests on computer and phone before publishing',
+    landingNote: 'Ideal for: starting businesses, professional services, events or unique products.',
+    siteIncludes: 'What this service includes:',
+    siteI1: 'Up to 8 pages (home, services, about, contact, etc.)',
+    siteI2: 'Integrated blog to publish articles',
+    siteI3: 'Advanced technical SEO to rank better on Google',
+    siteI4: 'Domain, hosting and professional email configured',
+    siteI5: 'Panel for you to edit texts and photos yourself',
+    siteI6: 'Usage guide and basic training included',
+    siteNote: 'Ideal for: established companies, clinics, professional offices, restaurants.',
+    ecommerceIncludes: 'What this service includes:',
+    ecommerceI1: 'Product catalog with photos, prices and descriptions',
+    ecommerceI2: 'Integration with payment gateways (Pix, card, boleto)',
+    ecommerceI3: 'Automatic shipping calculation by postal code',
+    ecommerceI4: 'Panel to manage orders, stock and customers',
+    ecommerceI5: 'Complete purchase tests before launch',
+    ecommerceI6: 'Training so you manage your store autonomously',
+    ecommerceNote: 'Ideal for: clothing stores, food, crafts, specialized products.',
+    maintenanceIncludes: 'What this service includes:',
+    maintenanceI1: 'Automatic weekly backups',
+    maintenanceI2: 'System security updates',
+    maintenanceI3: 'Bug and technical error correction',
+    maintenanceI4: '24/7 availability monitoring',
+    maintenanceI5: 'Small content adjustments included',
+    maintenanceI6: 'Monthly status report',
+    maintenanceNote: 'Recommended for any site or online store already running.',
+    socialIncludes: 'What this service includes:',
+    socialI1: '12 professional posts per month (3 per week)',
+    socialI2: 'Monthly editorial calendar approved with you',
+    socialI3: 'Graphic design of each piece',
+    socialI4: 'Persuasive texts in Portuguese',
+    socialI5: 'Automatic scheduling and publishing',
+    socialI6: 'Monthly report with results and recommendations',
+    socialNote: 'Ideal for: businesses that want to grow on social media without spending time creating content.',
+    identityIncludes: 'What this service includes:',
+    identityI1: 'Main logo and alternative versions',
+    identityI2: 'Brand color palette',
+    identityI3: 'Recommended typography',
+    identityI4: 'Tone of voice and communication style',
+    identityI5: 'Basic brand usage manual',
+    identityI6: 'Editable files in all formats',
+    identityNote: 'Essential before any other marketing or web service.',
+    trafficIncludes: 'What this service includes:',
+    trafficI1: 'Campaign strategy according to your objectives',
+    trafficI2: 'Ad creation (image + text)',
+    trafficI3: 'Segmentation by area, age and interests',
+    trafficI4: 'Weekly campaign optimization',
+    trafficI5: 'Monthly results report',
+    trafficI6: 'You approve the advertising budget',
+    trafficNote: 'Recommended when you already have a minimum base (web or social) to send clients to.',
+    videoIncludes: 'What this service includes:',
+    videoI1: 'Script and video planning',
+    videoI2: 'Recording with basic equipment (light + microphone)',
+    videoI3: 'Professional editing with dynamic cuts',
+    videoI4: 'Integrated subtitles',
+    videoI5: 'Adapted formats (Reels, Stories, Feed)',
+    videoI6: 'High-quality delivery ready to publish',
+    videoNote: 'Reels videos generate up to 5 times more interaction than static images.',
+    diagnosisIncludes: 'What this service includes:',
+    diagnosisI1: 'Analysis of your current online presence',
+    diagnosisI2: 'Study of 3-5 direct competitors',
+    diagnosisI3: 'Review of public channels (Google, social)',
+    diagnosisI4: 'Identification of concrete opportunities',
+    diagnosisI5: 'Written report with conclusions',
+    diagnosisI6: '1-hour meeting to explain results',
+    diagnosisNote: 'Recommended as a first step before any marketing or web investment.',
+    strategyIncludes: 'What this service includes:',
+    strategyI1: 'Definition of your value proposition',
+    strategyI2: 'Client acquisition plan',
+    strategyI3: 'Sales script adapted to your business',
+    strategyI4: 'Pricing and offers strategy',
+    strategyI5: 'Initial 30-day follow-up',
+    strategyI6: 'Complete document with steps to follow',
+    strategyNote: 'For businesses that already have the basics and want to scale sales in an organized way.',
+    followupIncludes: 'What this service includes:',
+    followupI1: 'Continuous follow-up of active clients',
+    followupI2: 'Billing and reminders management',
+    followupI3: 'Renewals and additional sales',
+    followupI4: 'Local partnerships development',
+    followupI5: 'Weekly commercial activity report',
+    followupI6: 'Monthly review meeting',
+    followupNote: 'Ideal for businesses that don\'t have time or a dedicated person for commercial management.',
+    eltonFunctions: 'Elton\'s functions in this project:',
+    eltonFn1: '1. Evaluate and budget technical work: hours, dependencies, materials and deadline.',
+    eltonFn2: '2. Build the page: adapt to mobile, forms, WhatsApp links.',
+    eltonFn3: '3. Configure domain, hosting, email and secure connection.',
+    eltonFn4: '4. Review quality before publishing: links, forms, user journey.',
+    eltonFn5: '5. Take care of access and backups: account inventory, additional authentication.',
+    eltonFn6: '6. Document and teach usage: brief guide, agreed access, training.',
+    eltonFn7: '2. Build digital presence with WordPress: pages, blog, technical SEO.',
+    eltonFn8: '3. Configure domain, hosting, email and secure connection.',
+    eltonFn9: '1. Configure store on WooCommerce or similar platform.',
+    eltonFn10: '2. Test payments, deliveries and confirmations before publishing.',
+    eltonFn11: '3. Divide the solution into phases with defined acceptance.',
+    eltonFn12: '1. Handle maintenance and incidents: review requests, estimate priority and solve.',
+    eltonFn13: '3. Record what was done and how much time it consumed.',
+    eltonFn14: '4. Communicate to Ernesto scope extensions and deadlines.',
+    eltonFn15: '5. Every month check backups, access and renewals.',
+    yoiFunctions: 'Yoisielis\'s functions in this service:',
+    yoiFn1: '1. Understand the business and its audience: products, buyers, commercial differences.',
+    yoiFn2: '2. Prepare identity and message: tone, colors, typography.',
+    yoiFn3: '3. Organize content calendar: themes, formats, channels and dates.',
+    yoiFn4: '4. Produce and review pieces: texts, designs, subtitles, formats.',
+    yoiFn5: '5. Manage publications and profiles on Meta Business Suite.',
+    yoiFn6: '6. Measure and explain results with monthly report.',
+    yoiFn7: '1. Understand the business and its target audience.',
+    yoiFn8: '2. Prepare identity and message: logos, catalogs, commercial pieces.',
+    yoiFn9: '3. Keep originals and check permissions of used resources.',
+    yoiFn10: '5. Keep editable files and final versions.',
+    yoiFn11: '1. Conduct contracted advertising on Meta Ads Manager.',
+    yoiFn12: '2. Prepare objective, audience, pieces and budget.',
+    yoiFn13: '3. Coordinate technical measurement with Elton.',
+    yoiFn14: '4. Record campaign changes.',
+    yoiFn15: '1. Plan the video: script, format, channel and objective.',
+    yoiFn16: '2. Organize recordings with basic equipment.',
+    yoiFn17: '3. Edit videos with CapCut: clips, sound, subtitles.',
+    yoiFn18: '4. Review Portuguese, data, prices, links and formats.',
+    yoiFn19: '5. Keep editable files and final versions.',
+    ernFunctions: 'Ernesto\'s functions in this service:',
+    ernFn1: '1. Search and select potential clients: review public channels, record observed need.',
+    ernFn2: '2. Present the agency and listen: ask about products, difficulties, budget and urgency.',
+    ernFn3: '3. Document responses before proposing a solution.',
+    ernFn4: '4. Prepare diagnosis with scope, price and deliverables.',
+    ernFn5: '5. Report sales and develop local partnerships.',
+    ernFn6: '1. Prepare proposals that can be fulfilled: scope, price, deliverables, calendar and payments.',
+    ernFn7: '2. Follow up and close agreements: record next action, answer questions.',
+    ernFn8: '3. Apply discounts within conditions agreed by the team.',
+    ernFn9: '4. Keep acceptance and corresponding contract.',
+    ernFn10: '5. Report sales and develop local partnerships.',
+    ernFn11: '1. Manage commercial relationship: follow-up, deliveries and renewals.',
+    ernFn12: '2. Record complaints and forward them to Elton or Yoisielis.',
+    ernFn13: '3. Control billing and documentation: invoices, amounts, due dates.',
+    ernFn14: '4. Remind payments and gather information for the accountant.',
+    ernFn15: '5. Report sales every week: opportunities, closings, collections.',
+    ernFn16: '6. Seek recommendations and local partnerships.',
+    summaryTitle: 'Your solution',
+    summarySubtitle: 'Real-time summary',
+    emptyState: 'Select services to start building your package',
+    investLabel: 'Estimated investment',
+    breakdownDefault: 'Loop Avante values · Final budget after diagnosis',
+    whatsappBtn: 'Request proposal via WhatsApp',
+    viewTeam: 'View full team',
+    eyebrowTeam: '03 · Team',
+    teamTitle: 'The three pillars',
+    teamLead: 'Three partners, three specialties, one coordinated cycle. Each task has an identified main responsible. No intermediaries.',
+    illustTech: 'Elton builds',
+    illustMarketing: 'Yoisielis creates',
+    illustSales: 'Ernesto connects',
+    eltonRole: 'Technology & Development',
+    eltonDesc: 'Turns client needs into digital solutions that work and can be maintained. Technical estimation, building, testing, publishing and support.',
+    eltonMainFunctions: 'Main functions:',
+    eltonMain1: 'Evaluate and budget technical work',
+    eltonMain2: 'Build digital presence',
+    eltonMain3: 'Develop stores and applications',
+    eltonMain4: 'Review quality before publishing',
+    eltonMain5: 'Take care of access and backups',
+    eltonMain6: 'Handle maintenance and incidents',
+    eltonMain7: 'Document and teach usage',
+    eltonMain8: 'Maintain agency resources',
+    yoiRole: 'Marketing & Content',
+    yoiDesc: 'Defines how the offer is presented, prepares content and measures audience response. Strategy, visual identity, posts, videos and campaigns.',
+    yoiMainFunctions: 'Main functions:',
+    yoiMain1: 'Understand the business and its audience',
+    yoiMain2: 'Prepare identity and message',
+    yoiMain3: 'Organize content calendar',
+    yoiMain4: 'Produce and review pieces',
+    yoiMain5: 'Manage publications and profiles',
+    yoiMain6: 'Conduct contracted advertising',
+    yoiMain7: 'Measure and explain results',
+    yoiMain8: 'Promote Loop Avante',
+    ernRole: 'Commercial & Clients',
+    ernDesc: 'Turns conversations into proposals and accompanies the full commercial relationship. Acquisition, diagnosis, sales, billing and renewals.',
+    ernMainFunctions: 'Main functions:',
+    ernMain1: 'Search and select clients',
+    ernMain2: 'Present the agency and listen',
+    ernMain3: 'Prepare viable proposals',
+    ernMain4: 'Follow up and close agreements',
+    ernMain5: 'Organize client onboarding',
+    ernMain6: 'Manage commercial relationship',
+    ernMain7: 'Control billing and documentation',
+    ernMain8: 'Report sales and partnerships',
+    eyebrowWhy: '04 · Transparency',
+    whyTitle: 'Why Loop Avante?',
+    whyLead: 'Every service has an identified responsible and documented deliverables. You know who does what, how much it costs and when it will be delivered.',
+    infoNoInterLabel: 'No intermediaries',
+    infoNoInterValue: '3 specialists',
+    infoNoInterDesc: 'You work directly with whoever executes the work. No intermediary agency, no inflated costs.',
+    infoPriceLabel: 'Transparent pricing',
+    infoPriceValue: 'No surprises',
+    infoPriceDesc: 'Each service has a clear value before starting. The final budget is confirmed after the free diagnosis with Ernesto.',
+    infoDelivLabel: 'Deliverables',
+    infoDelivValue: 'Documented',
+    infoDelivDesc: 'Each project includes estimation, tested solution, acceptance record and usage guide.',
+    infoSupportLabel: 'Support',
+    infoSupportValue: 'Continuous',
+    infoSupportDesc: 'Maintenance, incidents and renewals managed by the same team that built your project.',
+    eyebrowStart: 'Get started',
+    startTitle: 'Ready for your cycle?',
+    startLead: "Let's talk about your business. Ernesto receives your inquiry, Elton validates the technical side and Yoisielis the creative work. One cycle, three specialists.",
+    ctaErnesto: 'Talk to Ernesto →',
+    ctaDiag: 'Request free diagnosis',
+    footerLocation: 'Loop Avante · Curitiba, PR · Brazil',
+    footerMotto: 'Three specialists. One cycle. Your business moves forward.',
+    perMonth: '/month',
+    perMonthFees: '/month (fees)',
+    responsible: 'Responsible',
+    oneTime: 'One-time payment',
+    monthly: 'Monthly',
+    valuesLoop: 'Loop Avante values',
+    whatsappMessage: 'Hi Loop Avante, I am interested in: '
   }
-  filtradas.forEach(r=>{
-    const tr=document.createElement('tr');
-    tr.innerHTML='<td>'+r.fecha+'</td><td>'+r.dia+'</td><td>'+r.loteria+'</td><td>'+r.hora+'</td><td>'+r.e+'</td><td>'+r.f+'</td><td>'+r.g+'</td><td>'+r.h+'</td><td><button class="btn-del" onclick="borrar(\''+r.fecha+'\',\''+r.loteria+'\',\''+r.hora+'\')">X</button></td>';
-    tb.appendChild(tr);
+};
+
+let currentLang = 'es';
+
+function setLang(code, btn){
+  currentLang = code;
+  document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.documentElement.lang = code === 'es' ? 'es' : (code === 'pt' ? 'pt-BR' : 'en');
+  
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[code][key]) {
+      el.innerHTML = translations[code][key];
+    }
   });
-}
-function borrar(f,l,h){
-  if(!confirm('¿Borrar este sorteo?')) return;
-  saveData(getData().filter(r=>!(r.fecha===f&&r.loteria===l&&r.hora===h)));
-  refrescarVistaActual();
-}
-function limpiarFiltros(){
-  document.getElementById('fLoteria').value='';
-  document.getElementById('fFecha').value='';
-  renderHistorial();
+  
+  document.querySelectorAll('.service-details').forEach(d => d.classList.remove('open'));
+  document.querySelectorAll('.toggle-details').forEach(b => b.classList.remove('open'));
+  
+  updateSummary();
 }
 
-function agregarSorteo(){
-  const fecha=document.getElementById('nFecha').value;
-  const dia=document.getElementById('nDia').value;
-  const loteria=document.getElementById('nLoteria').value;
-  const hora=document.getElementById('nHora').value;
-  const e=document.getElementById('nE').value.trim();
-  const fRaw=document.getElementById('nF').value.trim();
-  const gRaw=document.getElementById('nG').value.trim();
-  const hRaw=document.getElementById('nH').value.trim();
-  const msg=document.getElementById('msgActualizar');
-  if(!fecha||e===''||fRaw===''||gRaw===''||hRaw===''){
-    msg.className='msg err'; msg.textContent='Faltan datos.'; return;
+// ============================================
+// CONFIGURADOR INTERACTIVO
+// ============================================
+const serviceChecks = document.querySelectorAll('.service-check');
+const summaryItems = document.getElementById('summaryItems');
+const totalValue = document.getElementById('totalValue');
+const totalBreakdown = document.getElementById('totalBreakdown');
+const whatsappBtn = document.getElementById('whatsappBtn');
+
+serviceChecks.forEach(check => {
+  check.addEventListener('click', function(e) {
+    if (e.target.closest('.toggle-details')) return;
+    e.preventDefault();
+    const input = this.querySelector('input');
+    input.checked = !input.checked;
+    this.classList.toggle('checked', input.checked);
+    updateSummary();
+  });
+});
+
+function getServiceName(check) {
+  const key = 'name-' + currentLang;
+  return check.getAttribute('data-' + key) || check.getAttribute('data-name-es');
+}
+
+function updateSummary() {
+  const selected = document.querySelectorAll('.service-check.checked');
+  const t = translations[currentLang];
+  summaryItems.innerHTML = '';
+  
+  if (selected.length === 0) {
+    summaryItems.innerHTML = `<div class="empty-state">${t.emptyState}</div>`;
+    totalValue.innerHTML = 'R$ 0';
+    totalBreakdown.textContent = t.breakdownDefault;
+    whatsappBtn.style.opacity = '.5';
+    whatsappBtn.style.pointerEvents = 'none';
+    return;
   }
-  const f=fRaw.padStart(2,'0');
-  const g=gRaw.padStart(2,'0');
-  const h=hRaw.padStart(2,'0');
-  const d=getData();
-  const idx=d.findIndex(r=>r.fecha===fecha&&r.loteria===loteria&&r.hora===hora);
-  const nuevo={fecha,dia,loteria,hora,e,f,g,h};
-  if(idx>=0) d[idx]=nuevo; else d.push(nuevo);
-  saveData(d);
-  msg.className='msg ok';
-  msg.textContent='Sorteo guardado. Historial y pronósticos actualizados.';
-  ['nE','nF','nG','nH'].forEach(id=>document.getElementById(id).value='');
-  renderHistorial(); renderMetodo1(); renderMetodo2(); renderMetodo3(); renderMetodo4();
-}
-function exportar(){
-  const blob=new Blob([JSON.stringify(getData(),null,2)],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='vision_lote_2026_respaldo.json';
-  a.click();
-}
-function importarJSON(e){
-  const f=e.target.files[0]; if(!f) return;
-  const r=new FileReader();
-  r.onload=ev=>{ try{ const d=JSON.parse(ev.target.result); if(Array.isArray(d)){ saveData(d); alert('Respaldo importado.'); refrescarVistaActual(); } }catch(err){ alert('Archivo inválido.'); } };
-  r.readAsText(f);
-}
 
-function agruparSlots(data){
-  const s={};
-  data.forEach(r=>{ const k=r.loteria+'|'+r.hora; (s[k]=s[k]||[]).push(r); });
-  Object.keys(s).forEach(k=>s[k].sort((a,b)=>a.fecha.localeCompare(b.fecha)));
-  return s;
-}
-function topN(arr,n){
-  const c={};
-  arr.forEach(v=>c[v]=(c[v]||0)+1);
-  return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0]);
-}
+  let totalOneTime = 0;
+  let totalMonthly = 0;
+  const owners = new Set();
 
-function metodo1(){
-  const s=agruparSlots(getData()); const out={};
-  Object.keys(s).forEach(k=>{
-    const r=s[k].slice(-30);
-    const fV=r.map(x=>x.f), gV=r.map(x=>x.g), hV=r.map(x=>x.h);
-    const fC={}; fV.forEach(v=>fC[v]=(fC[v]||0)+1);
-    const cand={};
-    [...gV,...hV].forEach(v=>{ if(!fC[v]) cand[v]=(cand[v]||0)+1; });
-    const topF=topN(fV,3);
-    const topGH=Object.entries(cand).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
-    out[k]={f:[...new Set([...topGH,...topF])].slice(0,3), g:topN(gV,2), h:topN(hV,2)};
-  });
-  return out;
-}
-function renderMetodo1(){ pintar('resM1', metodo1()); }
-
-function metodo2(){
-  const s=agruparSlots(getData()); const out={};
-  Object.keys(s).forEach(k=>{
-    const r=s[k].slice(-40);
-    const fV=r.map(x=>x.f), gV=r.map(x=>x.g), hV=r.map(x=>x.h);
-    const fC={}; fV.forEach(v=>fC[v]=(fC[v]||0)+1);
-    const lastF=fV[fV.length-1];
-    let topF=Object.entries(fC).filter(([v])=>v!==lastF).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
-    if(!topF.length) topF=topN(fV,3);
-    out[k]={f:topF, g:topN(gV,2), h:topN(hV,2)};
-  });
-  return out;
-}
-function renderMetodo2(){ pintar('resM2', metodo2()); }
-
-function metodo3(){
-  const s=agruparSlots(getData()); const out={};
-  Object.keys(s).forEach(k=>{
-    const r=s[k].slice(-40);
-    const fSeq=r.map(x=>parseInt(x.f));
-    const gV=r.map(x=>x.g), hV=r.map(x=>x.h);
-    if(fSeq.length<4){ out[k]={f:['--'],g:topN(gV,2),h:topN(hV,2)}; return; }
-    const vec=[];
-    for(let i=0;i<fSeq.length-2;i++) vec.push({v:[fSeq[i],fSeq[i+1]],next:fSeq[i+2]});
-    const last=[fSeq[fSeq.length-2],fSeq[fSeq.length-1]];
-    const dist=vec.map(o=>({d:Math.sqrt(Math.pow(o.v[0]-last[0],2)+Math.pow(o.v[1]-last[1],2)),next:o.next}));
-    dist.sort((a,b)=>a.d-b.d);
-    const votos={};
-    dist.slice(0,3).forEach(o=>votos[o.next]=(votos[o.next]||0)+1);
-    let predF=Object.entries(votos).sort((a,b)=>b[1]-a[1]).map(x=>String(x[0]).padStart(2,'0'));
-    if(!predF.length) predF=['--'];
-    out[k]={f:predF.slice(0,3), g:topN(gV,2), h:topN(hV,2)};
-  });
-  return out;
-}
-function renderMetodo3(){ pintar('resM3', metodo3()); }
-
-function metodo4(){
-  const s=agruparSlots(getData()); const out={};
-  Object.keys(s).forEach(k=>{
-    const r=s[k];
-    const fSet=new Set(r.map(x=>x.f));
-    const gC={}, hC={};
-    r.forEach(x=>{ gC[x.g]=(gC[x.g]||0)+1; hC[x.h]=(hC[x.h]||0)+1; });
-    const cand={};
-    Object.entries(gC).forEach(([v,c])=>{ if(!fSet.has(v)) cand[v]=(cand[v]||0)+c; });
-    Object.entries(hC).forEach(([v,c])=>{ if(!fSet.has(v)) cand[v]=(cand[v]||0)+c; });
-    let top=Object.entries(cand).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
-    const relleno=[...Object.entries(gC),...Object.entries(hC)].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(v=>!top.includes(v));
-    out[k]={f:[...top,...relleno].slice(0,3), g:Object.entries(gC).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]), h:Object.entries(hC).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0])};
-  });
-  return out;
-}
-function renderMetodo4(){ pintar('resM4', metodo4()); }
-
-function pintar(contId,res){
-  const cont=document.getElementById(contId);
-  const loterias=['GEORGIA','FLORIDA','NEW YORK'];
-
-  const gF={};
-  Object.values(res).forEach(slot=>{
-    slot.f.forEach((v,i)=>{ if(v&&v!=='--') gF[v]=(gF[v]||0)+(3-i); });
-  });
-  const top3=Object.entries(gF).sort((a,b)=>b[1]-a[1]).slice(0,3);
-
-  let html='';
-  html+='<div class="card"><h3>Los 3 mejores pronósticos del día (F · primera)</h3><div class="top3">';
-  if(top3.length){
-    top3.forEach((t,i)=>{ html+='<div class="num"><span class="puesto">#'+(i+1)+'</span>'+t[0]+'</div>'; });
-  } else {
-    html+='<div style="grid-column:1/-1;text-align:center;opacity:.6;padding:20px;">Sin datos.</div>';
-  }
-  html+='</div></div>';
-
-  loterias.forEach(lot=>{
-    const fL={};
-    Object.keys(res).forEach(k=>{
-      if(k.startsWith(lot+'|')){
-        res[k].f.forEach((v,i)=>{ if(v&&v!=='--') fL[v]=(fL[v]||0)+(3-i); });
-      }
-    });
-    const top2=Object.entries(fL).sort((a,b)=>b[1]-a[1]).slice(0,2);
-    html+='<div class="card"><h3>'+lot+' · Top 2 del día</h3><div class="lot-grid">';
-    html+='<div class="lot-box"><h4>Mejores F (primera)</h4><div class="lot-top2">';
-    if(top2.length){
-      top2.forEach(t=>{ html+='<div class="n"><small>F</small>'+t[0]+'</div>'; });
+  selected.forEach(check => {
+    const service = check.dataset.service;
+    const price = parseInt(check.dataset.price);
+    const time = check.dataset.time;
+    const owner = check.dataset.owner;
+    const category = check.closest('.service-category').classList.contains('tech') ? 'tech-item' : 
+                     check.closest('.service-category').classList.contains('marketing') ? 'marketing-item' : 'sales-item';
+    
+    owners.add(owner);
+    
+    const isMonthly = time === 'mensual';
+    if (isMonthly) {
+      totalMonthly += price;
     } else {
-      html+='<div class="n" style="grid-column:1/-1;opacity:.5;">--</div>';
+      totalOneTime += price;
     }
-    html+='</div></div>';
 
-    const slotsLot=Object.keys(res).filter(k=>k.startsWith(lot+'|'));
-    let slotFuerte=slotsLot[0];
-    slotsLot.forEach(k=>{
-      const va=res[slotFuerte].f[0]?(fL[res[slotFuerte].f[0]]||0):0;
-      const vb=res[k].f[0]?(fL[res[k].f[0]]||0):0;
-      if(vb>va) slotFuerte=k;
-    });
-    if(slotFuerte){
-      const r=res[slotFuerte];
-      html+='<div class="lot-box"><h4>Pick 4 del slot más fuerte ('+slotFuerte.split('|')[1]+')</h4><div class="lot-top2">';
-      html+='<div class="n"><small>G</small>'+(r.g[0]||'--')+'</div>';
-      html+='<div class="n"><small>H</small>'+(r.h[0]||'--')+'</div>';
-      html+='</div></div>';
-    }
-    html+='</div></div>';
+    const serviceName = getServiceName(check);
+    const timeLabel = isMonthly ? t.perMonth : time + (currentLang === 'es' ? ' días' : currentLang === 'pt' ? ' dias' : ' days');
+    const priceSuffix = isMonthly ? t.perMonth : '';
+    const priceFormatted = price.toLocaleString(currentLang === 'en' ? 'en-US' : 'pt-BR');
+
+    const item = document.createElement('div');
+    item.className = `summary-item ${category}`;
+    item.innerHTML = `
+      <div class="item-name">${serviceName}<br><small style="color:var(--muted);font-weight:400;font-size:11px">${t.responsible}: ${owner} · ${timeLabel}</small></div>
+      <div class="item-price">R$ ${priceFormatted}${priceSuffix}</div>
+    `;
+    summaryItems.appendChild(item);
   });
 
-  html+='<div class="nota">Se recalcula automáticamente al abrir esta ventana y al guardar nuevos sorteos.</div>';
-  cont.innerHTML=html;
+  let totalDisplay = '';
+  let breakdownText = '';
+  const fmt = (n) => n.toLocaleString(currentLang === 'en' ? 'en-US' : 'pt-BR');
+  
+  if (totalOneTime > 0 && totalMonthly > 0) {
+    totalDisplay = `R$ ${fmt(totalOneTime)} <small>+ R$ ${fmt(totalMonthly)}${t.perMonth}</small>`;
+    breakdownText = `${t.oneTime}: R$ ${fmt(totalOneTime)} · ${t.monthly}: R$ ${fmt(totalMonthly)}`;
+  } else if (totalOneTime > 0) {
+    totalDisplay = `R$ ${fmt(totalOneTime)}`;
+    breakdownText = `${t.oneTime} · ${t.valuesLoop}`;
+  } else {
+    totalDisplay = `R$ ${fmt(totalMonthly)} <small>${t.perMonth}</small>`;
+    breakdownText = `${t.monthly} · ${t.valuesLoop}`;
+  }
+
+  totalValue.innerHTML = totalDisplay;
+  totalBreakdown.textContent = breakdownText;
+  
+  whatsappBtn.style.opacity = '1';
+  whatsappBtn.style.pointerEvents = 'auto';
+  
+  const servicesList = Array.from(selected).map(c => getServiceName(c)).join(', ');
+  const ownersList = Array.from(owners).join(', ');
+  const message = encodeURIComponent(`${t.whatsappMessage}${servicesList}. ${t.responsible}: ${ownersList}.`);
+  whatsappBtn.href = `https://wa.me/5541999999999?text=${message}`;
 }
 
-renderHistorial();
+setLang('es', document.querySelector('.lang-toggle button.active'));
 </script>
 </body>
 </html>
